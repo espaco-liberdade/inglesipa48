@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aula 48: Inglês para Comunicação Persuasiva e Negociação</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET E BASE --- */
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px 15px;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* --- TIPOGRAFIA --- */
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3498db;
+            line-height: 1.3;
+        }
+        
+        h2, h3, h4 { color: #2c3e50; margin-top: 25px; }
+        h3 { color: #34495e; font-size: 1.25rem; border-left: 4px solid #3498db; padding-left: 10px; }
+        h4 { color: #c0392b; font-size: 1.1rem; margin-bottom: 10px; }
+        
+        p, li { font-size: 1rem; margin-bottom: 10px; }
+        
+        .emoji-large { font-size: 1.5rem; }
+        .emoji-small { font-size: 1.2rem; }
+
+        /* --- DESTAQUES E CAIXAS --- */
+        .theme-intro, .nota-gramatical, .nota-dica, .secao-exercicios, .extra-task {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 5px solid transparent;
+        }
+
+        .theme-intro { background-color: #eaf2f8; border-left-color: #3498db; }
+        .nota-gramatical { background-color: #ecf0f1; border-left-color: #f39c12; }
+        .nota-dica { background-color: #e8f6f3; border-left-color: #16a085; }
+        .extra-task { background-color: #f5eef8; border-left-color: #9b59b6; }
+        .secao-exercicios { background-color: #fff8e1; border-left-color: #f39c12; }
+
+        .example-word { color: #2980b9; font-weight: 700; }
+        
+        /* --- ESTILOS DE IPA E PRONÚNCIA --- */
+        code, .ipa-symbol {
+            font-family: 'Roboto Mono', monospace;
+            background-color: #f1f1f1;
+            padding: 2px 4px;
+            border-radius: 4px;
+            color: #e74c3c;
+            font-size: 0.9em;
+        }
+        
+        .character-portuguese-phonetics {
+            display: block;
+            color: #27ae60;
+            font-style: italic;
+            font-size: 0.85em;
+            margin-top: 2px;
+        }
+
+        /* --- VOCABULÁRIO: GRID DE CARDS (Substituindo Tabela) --- */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        @media (min-width: 600px) {
+            .vocab-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .vocab-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            transition: transform 0.2s;
+        }
+        
+        .vocab-item:active { transform: scale(0.98); background-color: #fdfdfd; }
+
+        .vocab-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .vocab-en {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2c3e50;
+            line-height: 1.3;
+            width: 85%;
+        }
+
+        .vocab-pt {
+            font-size: 0.95rem;
+            color: #27ae60;
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .vocab-example {
+            font-size: 0.95rem;
+            color: #333;
+            background-color: #f9f9f9;
+            padding: 8px;
+            border-radius: 6px;
+            margin-top: auto;
+            font-style: italic;
+        }
+
+        /* --- DIÁLOGOS (CARDS) --- */
+        .dialogue-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+            border-left: 4px solid #3498db;
+        }
+
+        .dialogue-title {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+            display: block;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 5px;
+        }
+
+        .dialogue-line {
+            margin-bottom: 10px;
+        }
+
+        .speaker {
+            font-weight: 600;
+            color: #e67e22;
+            font-size: 0.9rem;
+            margin-right: 5px;
+        }
+
+        /* --- BOTÃO DE NAVEGAÇÃO --- */
+        .nav-btn {
+            display: block;
+            width: 100%;
+            background-color: #34495e;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            margin: 10px 0;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .nav-btn:hover { background-color: #2c3e50; }
+
+        /* --- BOTÕES DE ÁUDIO --- */
+        .audio-btn-round {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 2px 5px rgba(52, 152, 219, 0.3);
+        }
+        .audio-btn-round:active { background-color: #2980b9; }
+
+        .audio-btn-inline {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            vertical-align: middle;
+            margin-left: 5px;
+            padding: 0 5px;
+        }
+
+        /* --- EXERCÍCIOS E INPUTS --- */
+        .exercise-list {
+            list-style-type: decimal;
+            padding-left: 20px;
+        }
+        .exercise-list li {
+            margin-bottom: 15px;
+        }
+
+        .fill-in-blank {
+            display: inline-block;
+            min-width: 100px;
+            border-bottom: 2px solid #3498db;
+            text-align: center;
+            color: #3498db;
+            font-weight: bold;
+            padding: 0 5px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 80px;
+            margin-top: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+            resize: vertical;
+        }
+
+        details.gabarito {
+            margin-top: 20px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        
+        details.gabarito summary {
+            font-weight: bold;
+            cursor: pointer;
+            color: #2c3e50;
+            padding: 10px;
+            list-style: none;
+        }
+        
+        details.gabarito summary::after { content: " 👇"; }
+        details.gabarito[open] summary::after { content: " 👆"; }
+
+        .gabarito-content {
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            color: #555;
+        }
+
+        .quiz-options {
+            list-style-type: lower-alpha;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Botão Navegação Topo -->
+        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
+
+        <h1>Aula 48: Inglês para Comunicação Persuasiva e Negociação <span class="emoji-large">🤝💼</span><br><span style="font-size: 0.8em; font-weight: normal;">(English for Persuasive Communication and Negotiation)</span></h1>
+
+        <div class="theme-intro">
+            <p>Bem-vindo(a) à Aula 48! <span class="emoji-small">✨</span></p>
+            <p><strong>Objetivo:</strong> Nesta aula, vamos desenvolver habilidades cruciais para a vida pessoal e profissional: a <strong>comunicação persuasiva</strong> e a <strong>negociação</strong> em inglês. Aprenderemos a construir argumentos, usar linguagem convincente e entender as nuances culturais envolvidas. Prepare-se para se tornar um comunicador mais eficaz e confiante! <span class="emoji-small">🗣️📈🌍</span></p>
+        </div>
+
+        <h2>48.1 A Arte de Convencer: Frases Essenciais para Persuasão</h2>
+        <p>Comunicação persuasiva é a habilidade de influenciar os outros de forma ética. Toque no ícone 🔊 para ouvir a frase de exemplo.</p>
+
+        <div class="vocab-grid">
+            <!-- 1 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">I believe that...</span>
+                    <button class="audio-btn-round" onclick="playAudio('I believe this is the best course of action.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Eu acredito que...</span>
+                <div class="vocab-example">Ex: I believe this is the best course of action.</div>
+            </div>
+            <!-- 2 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Consider the benefits of...</span>
+                    <button class="audio-btn-round" onclick="playAudio('Consider the benefits of investing in renewable energy.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Considere os benefícios de...</span>
+                <div class="vocab-example">Ex: Consider the benefits of investing in renewable energy.</div>
+            </div>
+            <!-- 3 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Wouldn't you agree that...?</span>
+                    <button class="audio-btn-round" onclick="playAudio('Wouldn\'t you agree that we need a better plan?')">🔊</button>
+                </div>
+                <span class="vocab-pt">Você não concordaria que...?</span>
+                <div class="vocab-example">Ex: Wouldn't you agree that we need a better plan?</div>
+            </div>
+            <!-- 4 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">It makes sense to...</span>
+                    <button class="audio-btn-round" onclick="playAudio('It makes sense to review the data before deciding.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Faz sentido...</span>
+                <div class="vocab-example">Ex: It makes sense to review the data before deciding.</div>
+            </div>
+            <!-- 5 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">The key is to...</span>
+                    <button class="audio-btn-round" onclick="playAudio('The key is to maintain open communication.')">🔊</button>
+                </div>
+                <span class="vocab-pt">O segredo / O fundamental é...</span>
+                <div class="vocab-example">Ex: The key is to maintain open communication.</div>
+            </div>
+            <!-- 6 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">I strongly recommend...</span>
+                    <button class="audio-btn-round" onclick="playAudio('I strongly recommend this approach for its efficiency.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Eu recomendo fortemente...</span>
+                <div class="vocab-example">Ex: I strongly recommend this approach for its efficiency.</div>
+            </div>
+            <!-- 7 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Have you considered...?</span>
+                    <button class="audio-btn-round" onclick="playAudio('Have you considered the long-term effects?')">🔊</button>
+                </div>
+                <span class="vocab-pt">Você já considerou...?</span>
+                <div class="vocab-example">Ex: Have you considered the long-term effects?</div>
+            </div>
+            <!-- 8 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">From my perspective...</span>
+                    <button class="audio-btn-round" onclick="playAudio('From my perspective, this is a major opportunity.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Da minha perspectiva...</span>
+                <div class="vocab-example">Ex: From my perspective, this is a major opportunity.</div>
+            </div>
+            <!-- 9 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">It's clear that...</span>
+                    <button class="audio-btn-round" onclick="playAudio('It\'s clear that we need to make a change.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Está claro que...</span>
+                <div class="vocab-example">Ex: It's clear that we need to make a change.</div>
+            </div>
+            <!-- 10 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">One advantage is...</span>
+                    <button class="audio-btn-round" onclick="playAudio('One advantage of this model is its durability.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Uma vantagem é...</span>
+                <div class="vocab-example">Ex: One advantage of this model is its durability.</div>
+            </div>
+            <!-- 11 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">The evidence suggests...</span>
+                    <button class="audio-btn-round" onclick="playAudio('The evidence suggests that this is a reliable method.')">🔊</button>
+                </div>
+                <span class="vocab-pt">A evidência sugere...</span>
+                <div class="vocab-example">Ex: The evidence suggests that this is a reliable method.</div>
+            </div>
+            <!-- 12 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Let me put it another way...</span>
+                    <button class="audio-btn-round" onclick="playAudio('If you\'re not convinced, let me put it another way.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Deixe-me colocar de outra forma...</span>
+                <div class="vocab-example">Ex: If you're not convinced, let me put it another way.</div>
+            </div>
+            <!-- 13 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Think about the impact on...</span>
+                    <button class="audio-btn-round" onclick="playAudio('Think about the impact on our team\'s morale.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Pense no impacto em...</span>
+                <div class="vocab-example">Ex: Think about the impact on our team's morale.</div>
+            </div>
+            <!-- 14 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">I'm confident that...</span>
+                    <button class="audio-btn-round" onclick="playAudio('I\'m confident that we can meet the deadline.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Estou confiante de que...</span>
+                <div class="vocab-example">Ex: I'm confident that we can meet the deadline.</div>
+            </div>
+            <!-- 15 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">The most logical choice is...</span>
+                    <button class="audio-btn-round" onclick="playAudio('Given the data, the most logical choice is option B.')">🔊</button>
+                </div>
+                <span class="vocab-pt">A escolha mais lógica é...</span>
+                <div class="vocab-example">Ex: Given the data, the most logical choice is option B.</div>
+            </div>
+        </div>
+
+        <h2>48.2 A Linguagem da Negociação</h2>
+        <p>Negociação envolve propostas e contraofertas. Veja frases úteis:</p>
+
+        <div class="vocab-grid">
+            <!-- 1 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Let's make a deal.</span>
+                    <button class="audio-btn-round" onclick="playAudio('We\'ve discussed enough; let\'s make a deal.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Vamos fazer um acordo.</span>
+            </div>
+            <!-- 2 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">What's your bottom line?</span>
+                    <button class="audio-btn-round" onclick="playAudio('What\'s your bottom line on the price?')">🔊</button>
+                </div>
+                <span class="vocab-pt">Qual é o seu limite/mínimo aceitável?</span>
+            </div>
+            <!-- 3 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Can you meet us halfway?</span>
+                    <button class="audio-btn-round" onclick="playAudio('Can you meet us halfway on the delivery date?')">🔊</button>
+                </div>
+                <span class="vocab-pt">Podemos chegar a um meio-termo?</span>
+            </div>
+            <!-- 4 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">That's my final offer.</span>
+                    <button class="audio-btn-round" onclick="playAudio('I can\'t go any lower. That\'s my final offer.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Essa é minha oferta final.</span>
+            </div>
+            <!-- 5 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">I'm willing to compromise.</span>
+                    <button class="audio-btn-round" onclick="playAudio('I\'m willing to compromise on some of the terms.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Estou disposto(a) a ceder.</span>
+            </div>
+            <!-- 6 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">What if we...?</span>
+                    <button class="audio-btn-round" onclick="playAudio('What if we try a different approach?')">🔊</button>
+                </div>
+                <span class="vocab-pt">E se nós...? (para propor)</span>
+            </div>
+            <!-- 7 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Could you be more flexible on...?</span>
+                    <button class="audio-btn-round" onclick="playAudio('Could you be more flexible on the payment schedule?')">🔊</button>
+                </div>
+                <span class="vocab-pt">Você poderia ser mais flexível em...?</span>
+            </div>
+            <!-- 8 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Let's put it in writing.</span>
+                    <button class="audio-btn-round" onclick="playAudio('To avoid misunderstandings, let\'s put it in writing.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Vamos colocar por escrito.</span>
+            </div>
+            <!-- 9 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">To strike a deal</span>
+                    <button class="audio-btn-round" onclick="playAudio('They finally struck a deal after hours of negotiation.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Fechar um acordo</span>
+            </div>
+            <!-- 10 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Room for negotiation</span>
+                    <button class="audio-btn-round" onclick="playAudio('Is there any room for negotiation here?')">🔊</button>
+                </div>
+                <span class="vocab-pt">Espaço para negociação</span>
+            </div>
+            <!-- 11 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Back down</span>
+                    <button class="audio-btn-round" onclick="playAudio('He refused to back down on his main point.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Recuar, ceder</span>
+            </div>
+            <!-- 12 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Come up with</span>
+                    <button class="audio-btn-round" onclick="playAudio('We need to come up with a new proposal.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Surgir com (uma ideia)</span>
+            </div>
+            <!-- 13 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Iron out</span>
+                    <button class="audio-btn-round" onclick="playAudio('Let\'s iron out the final details.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Resolver pequenos problemas</span>
+            </div>
+            <!-- 14 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Weigh up</span>
+                    <button class="audio-btn-round" onclick="playAudio('You should weigh up the pros and cons.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Ponderar, avaliar</span>
+            </div>
+            <!-- 15 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">It's a deal.</span>
+                    <button class="audio-btn-round" onclick="playAudio('Okay, it\'s a deal!')">🔊</button>
+                </div>
+                <span class="vocab-pt">Negócio fechado.</span>
+            </div>
+        </div>
+
+        <h2>48.3 Mini-Diálogos em Ação</h2>
+
+        <!-- Diálogo 1 -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">1. Persuadindo um Colega</span>
+            <div class="dialogue-line">
+                <span class="speaker">Ana:</span> I really think we should adopt the new software. <span class="example-word">Wouldn't you agree that</span> it would improve our efficiency?
+                <button class="audio-btn-inline" onclick="playAudio('I really think we should adopt the new software. Wouldn\'t you agree that it would improve our efficiency?')">🔊</button>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Ben:</span> I'm not sure. <span class="example-word">Have you considered</span> the cost of training?
+                <button class="audio-btn-inline" onclick="playAudio('I\'m not sure. Have you considered the cost of training?')">🔊</button>
+            </div>
+        </div>
+
+        <!-- Diálogo 2 -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">2. Negociando uma Tarefa Doméstica</span>
+            <div class="dialogue-line">
+                <span class="speaker">Maria:</span> I did the dishes last night. It's your turn.
+                <button class="audio-btn-inline" onclick="playAudio('I did the dishes last night. It\'s your turn.')">🔊</button>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Leo:</span> I'm really tired tonight. <span class="example-word">What if I</span> do them twice tomorrow? <span class="example-word">Can we meet halfway</span> on this?
+                <button class="audio-btn-inline" onclick="playAudio('I\'m really tired tonight. What if I do them twice tomorrow? Can we meet halfway on this?')">🔊</button>
+            </div>
+        </div>
+
+        <!-- Diálogo 3 -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">3. Discutindo um Projeto</span>
+            <div class="dialogue-line">
+                <span class="speaker">Manager:</span> I'm concerned about the deadline.
+                <button class="audio-btn-inline" onclick="playAudio('I\'m concerned about the deadline.')">🔊</button>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Employee:</span> I <span class="example-word">understand</span> your concerns. <span class="example-word">I believe</span> we can finish on time if we prioritize these key tasks.
+                <button class="audio-btn-inline" onclick="playAudio('I understand your concerns. I believe we can finish on time if we prioritize these key tasks.')">🔊</button>
+            </div>
+        </div>
+
+        <!-- Diálogo 4 -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">4. Comprando um Carro Usado</span>
+            <div class="dialogue-line">
+                <span class="speaker">Buyer:</span> Your price is a bit high. <span class="example-word">Could you be more flexible?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Your price is a bit high. Could you be more flexible?')">🔊</button>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Seller:</span> I can lower it a little, but not much. This is almost my <span class="example-word">bottom line</span>.
+                <button class="audio-btn-inline" onclick="playAudio('I can lower it a little, but not much. This is almost my bottom line.')">🔊</button>
+            </div>
+        </div>
+
+        <!-- Diálogo 5 -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">5. Dando um Conselho de Saúde</span>
+            <div class="dialogue-line">
+                <span class="speaker">Friend 1:</span> I'm always so tired but I never exercise.
+                <button class="audio-btn-inline" onclick="playAudio('I\'m always so tired but I never exercise.')">🔊</button>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Friend 2:</span> You <span class="example-word">should</span> really try to go for a walk every day. <span class="example-word">It makes sense</span> that you'd feel more energetic.
+                <button class="audio-btn-inline" onclick="playAudio('You should really try to go for a walk every day. It makes sense that you\'d feel more energetic.')">🔊</button>
+            </div>
+        </div>
+
+        <!-- Diálogo 6 -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">6. Reunião de Equipe</span>
+            <div class="dialogue-line">
+                <span class="speaker">Team Lead:</span> We need new ideas. Let's try to <span class="example-word">come up with</span> something innovative.
+                <button class="audio-btn-inline" onclick="playAudio('We need new ideas. Let\'s try to come up with something innovative.')">🔊</button>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Member:</span> <span class="example-word">May I suggest</span> we try a brainstorming session this afternoon?
+                <button class="audio-btn-inline" onclick="playAudio('May I suggest we try a brainstorming session this afternoon?')">🔊</button>
+            </div>
+        </div>
+
+        <!-- Diálogo 7 -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">7. Planejando Férias</span>
+            <div class="dialogue-line">
+                <span class="speaker">Partner 1:</span> I want to go to the beach.
+                <button class="audio-btn-inline" onclick="playAudio('I want to go to the beach.')">🔊</button>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Partner 2:</span> And I want to go to the mountains. Let's <span class="example-word">weigh up</span> the pros and cons of each. We need to find a compromise.
+                <button class="audio-btn-inline" onclick="playAudio('And I want to go to the mountains. Let\'s weigh up the pros and cons of each. We need to find a compromise.')">🔊</button>
+            </div>
+        </div>
+
+        <!-- Diálogo 8 -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">8. Propondo um Acordo</span>
+            <div class="dialogue-line">
+                <span class="speaker">Salesperson:</span> If you buy today, I am prepared to offer a 15% discount.
+                <button class="audio-btn-inline" onclick="playAudio('If you buy today, I am prepared to offer a 15% discount.')">🔊</button>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Customer:</span> Okay, if you include free shipping, <span class="example-word">it's a deal</span>.
+                <button class="audio-btn-inline" onclick="playAudio('Okay, if you include free shipping, it\'s a deal.')">🔊</button>
+            </div>
+        </div>
+
+        <!-- Diálogo 9 -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">9. Recusando uma Proposta</span>
+            <div class="dialogue-line">
+                <span class="speaker">Client:</span> We want you to finish the project in one week.
+                <button class="audio-btn-inline" onclick="playAudio('We want you to finish the project in one week.')">🔊</button>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Freelancer:</span> I'm sorry, but with my current workload, <span class="example-word">that's not acceptable</span>. I would need at least two weeks.
+                <button class="audio-btn-inline" onclick="playAudio('I\'m sorry, but with my current workload, that\'s not acceptable. I would need at least two weeks.')">🔊</button>
+            </div>
+        </div>
+
+        <!-- Diálogo 10 -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">10. Finalizando um Contrato</span>
+            <div class="dialogue-line">
+                <span class="speaker">Lawyer 1:</span> So, we agree on all the main points.
+                <button class="audio-btn-inline" onclick="playAudio('So, we agree on all the main points.')">🔊</button>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Lawyer 2:</span> Excellent. Now we just need to <span class="example-word">iron out</span> a few minor details and <span class="example-word">put it all in writing</span>.
+                <button class="audio-btn-inline" onclick="playAudio('Excellent. Now we just need to iron out a few minor details and put it all in writing.')">🔊</button>
+            </div>
+        </div>
+
+        <section id="tarefa-extra" class="extra-task">
+            <h3>Tarefa Extra ✍️</h3>
+            <h4>Translate and Interpret the Text</h4>
+            <p>Read the dialogue below about an employee negotiating flexible work hours with their manager. Pay attention to the persuasive and negotiation phrases used.</p>
+            <p>
+                <strong>Employee (Ana):</strong> Hi, Mark. Do you have a minute? I'd like to <span class="example-word">propose</span> a change to my work schedule.
+                <br>
+                <strong>Manager (Mark):</strong> Of course, Ana. What's on your mind?
+                <br><br>
+                <strong>Ana:</strong> Well, I've been thinking about productivity. I <span class="example-word">believe</span> I could be more focused and efficient if I had more flexibility. I'd like to suggest working from home two days a week.
+                <br>
+                <strong>Mark:</strong> I <span class="example-word">understand</span> your point, but the company policy requires everyone to be in the office.
+                <br><br>
+                <strong>Ana:</strong> I'm aware of the policy. However, <span class="example-word">wouldn't you agree that</span> results are more important than physical presence? My performance has been consistently high. <span class="example-word">The evidence suggests</span> my productivity would actually increase.
+                <br>
+                <strong>Mark:</strong> I appreciate your confidence, but I'm concerned about team collaboration.
+                <br><br>
+                <strong>Ana:</strong> That's a <span class="example-word">reasonable</span> concern. <span class="example-word">What if we</span> try a one-month trial period? If my productivity or team collaboration drops, we can go back to the old schedule. It seems like a win-win situation. We can test the benefits without any long-term commitment.
+                <br>
+                <strong>Mark:</strong> A trial period... that's an interesting idea. I'm willing to <span class="example-word">consider</span> it. Let's <span class="example-word">talk it over</span> again tomorrow after I review the possibilities.
+                <br>
+                <strong>Ana:</strong> Thank you, Mark. I'm confident it will work out for everyone.
+            </p>
+            <hr>
+            <h4>Quiz</h4>
+            <p>What is Ana's counter-proposal to her manager's concern about team collaboration?</p>
+            <ol class="quiz-options">
+                <li>She agrees to come to the office every day.</li>
+                <li>She suggests the entire team should work from home.</li>
+                <li>She proposes a one-month trial period to test the new schedule.</li>
+                <li>She says collaboration is not important for her role.</li>
+                <li>She offers to take a pay cut in exchange for flexibility.</li>
+            </ol>
+            <details class="gabarito">
+                <summary>Ver Resposta do Quiz</summary>
+                <div class="gabarito-content">
+                    Resposta Correta: <strong>c) She proposes a one-month trial period to test the new schedule.</strong>
+                </div>
+            </details>
+        </section>
+
+        <section id="exercicios-finais" class="secao-exercicios">
+            <h3>48.4 Atividades Práticas e Interativas ✍️🗣️</h3>
+
+            <h4>Parte 1: Complete as Lacunas</h4>
+            <p>Use modais, condicionais ou phrasal verbs apropriados.</p>
+            <ol class="exercise-list">
+                <li>If we offer a discount, they <span class="fill-in-blank"></span> (might / agree) to the deal.</li>
+                <li>You <span class="fill-in-blank"></span> (should / prepare) thoroughly before any important negotiation.</li>
+                <li>If I <span class="fill-in-blank"></span> (be) you, I <span class="fill-in-blank"></span> (not / back down) so easily.</li>
+                <li>We need to <span class="fill-in-blank"></span> (come up with) a better counter-offer.</li>
+                <li><span class="fill-in-blank"></span> (May / Can) I propose an alternative schedule for the project? (formal)</li>
+                <li>If they <span class="fill-in-blank"></span> (not / meet) us halfway, we <span class="fill-in-blank"></span> (have to / walk away).</li>
+                <li>He <span class="fill-in-blank"></span> (talk over) the details with his team before making a decision.</li>
+                <li>You <span class="fill-in-blank"></span> (mustn't / don't have to) reveal all your strategies at once.</li>
+                <li>If we <span class="fill-in-blank"></span> (invest) more in marketing, our sales <span class="fill-in-blank"></span> (could / increase).</li>
+                <li>Let's try to <span class="fill-in-blank"></span> (iron out) these minor issues before the main discussion.</li>
+            </ol>
+
+            <details class="gabarito">
+                <summary>Ver Respostas Sugeridas (Parte 1)</summary>
+                <div class="gabarito-content">
+                    <p>1. might agree, 2. should prepare, 3. were / wouldn't back down, 4. come up with, 5. May, 6. don't meet / will have to walk away, 7. needs to talk over / should talk over, 8. don't have to (se conselho) / mustn't (se proibição), 9. invested / could increase, 10. iron out.</p>
+                </div>
+            </details>
+
+            <h4>Parte 4: Diálogo de Negociação</h4>
+            <p>Escreva um diálogo curto entre um comprador e um vendedor negociando o preço de um carro usado. Use pelo menos 3 expressões da aula.</p>
+            <textarea placeholder="Escreva seu diálogo aqui..."></textarea>
+
+            <h4>Parte 5: Parágrafo Persuasivo</h4>
+            <p>Escreva um parágrafo tentando convencer seu chefe a aprovar um novo projeto ou ideia. Use linguagem persuasiva.</p>
+            <textarea placeholder="Escreva seu parágrafo aqui..."></textarea>
+        </section>
+
+        <section id="conclusao">
+            <h3>Conclusão 🥳</h3>
+            <p>Parabéns por concluir a Aula 48! Você adquiriu ferramentas valiosas para comunicar suas ideias de forma mais convincente e eficaz em diversas situações, incluindo negociações. Lembre-se que a prática constante dessas habilidades em contextos reais é o que levará à maestria.</p>
+            <p>Esta foi a última aula de conteúdo novo do curso "INGLÊS PARA AUTODIDÁTAS COM O MÉTODO IPA"! Esperamos que você tenha aproveitado toda a jornada. Continue praticando e explorando o idioma. Good luck! <span class="emoji-small">🌟🏆🎉</span></p>
+        </section>
+
+        <!-- Botão Navegação Rodapé -->
+        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
+    </div>
+
+    <!-- SCRIPT DE ÁUDIO OTIMIZADO -->
+    <script>
+        let voices = [];
+        
+        function loadVoices() {
+            voices = window.speechSynthesis.getVoices();
+        }
+
+        loadVoices();
+
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        function playAudio(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US'; // Define idioma base
+                utterance.rate = 0.85; // Velocidade um pouco mais lenta para aprendizado
+
+                if (voices.length === 0) voices = window.speechSynthesis.getVoices();
+
+                // Estratégia de seleção de voz para evitar "sotaque do sistema"
+                // 1. Tenta voz específica "Google US English" (Android) ou "Samantha" (iOS) ou "Premium"
+                // 2. Tenta qualquer voz 'en-US' que não seja localService (geralmente melhores)
+                // 3. Tenta qualquer voz 'en-US'
+                // 4. Tenta qualquer voz que comece com 'en'
+                
+                let targetVoice = voices.find(voice => 
+                    (voice.name.includes('Google') && voice.lang === 'en-US') || 
+                    (voice.name.includes('Premium') && voice.lang === 'en-US') || 
+                    (voice.name.includes('Samantha') && voice.lang === 'en-US')
+                );
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'en-US' && !voice.localService);
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'en-US');
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang.startsWith('en'));
+                }
+
+                if (targetVoice) {
+                    utterance.voice = targetVoice;
+                    // Força o idioma da voz encontrada para garantir
+                    utterance.lang = targetVoice.lang; 
+                }
+
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Desculpe, seu navegador não suporta a reprodução de áudio.");
+            }
+        }
+    </script>
+</body>
+</html>
