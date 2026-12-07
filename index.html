@@ -32,6 +32,156 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        /* Travamento real de rolagem durante a escrita/desenho no celular e tablet */
+        html.drawing-locked,
+        body.drawing-locked {
+            overflow: hidden !important;
+            overscroll-behavior: none !important;
+            touch-action: none !important;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            padding: 20px 10px 130px 10px;
+        }
+
+        .container {
+            position: relative;
+            max-width: 1060px;
+            margin: 0 auto;
+            background: var(--paper);
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 24px rgba(32, 52, 75, 0.09);
+            overflow: visible;
+        }
+
+        /* --- CAMADA VETORIAL DE DESENHO (CANETA / FORMAS / CARIMBOS SOBRE O LIVRO) --- */
+        #drawLayer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 40;
+            pointer-events: none;
+            overflow: visible;
+            border-radius: 14px;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        #drawLayer.active-pen {
+            pointer-events: auto;
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        #drawLayer.active-stamp {
+            pointer-events: auto;
+            touch-action: none;
+            cursor: copy;
+        }
+
+        #drawLayer.active-eraser {
+            pointer-events: auto;
+            touch-action: none;
+            cursor: cell;
+        }
+
+        #drawLayer.hidden-strokes { opacity: 0; }
+        .stroke-highlighter { mix-blend-mode: multiply; }
+
+        /* --- BANNER DO MÓDULO 8 --- */
+        .module-welcome {
+            background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+            color: #ffffff;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(192, 57, 43, 0.22);
+            page-break-inside: avoid;
+        }
+        .module-welcome h2 {
+            color: #ffffff;
+            margin: 0 0 6px 0;
+            border: none;
+            padding: 0;
+            font-size: 1.4rem;
+        }
+        .module-welcome p {
+            color: #fff5f5;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* --- TIPOGRAFIA --- */
+        h1 {
+            color: var(--navy);
+            text-align: center;
+            font-size: 1.85rem;
+            margin-bottom: 18px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--blue);
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            display: block;
+            font-size: 0.98rem;
+            font-weight: 500;
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        h2 {
+            color: var(--navy);
+            margin-top: 36px;
+            margin-bottom: 14px;
+            font-size: 1.45rem;
+            border-bottom: 2px solid #ebf5fb;
+            padding-bottom: 8px;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            color: #1f618d;
+            font-size: 1.22rem;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--blue);
+            padding-left: 12px;
+            page-break-after: avoid;
+        }
+
+        h4 {
+            color: #c0392b;
+            font-size: 1.05rem;
+            margin: 16px 0 10px 0;
+        }
+
+        p, li { font-size: 0.98rem; margin-bottom: 10px; color: #374151; }
+        ul, ol { padding-left: 22px; margin-bottom: 14px; }
+
+        .emoji-large { font-size: 1.35rem; }
+        .emoji-small { font-size: 1.15rem; }
+
+        /* --- BARRAS DE AÇÃO (TOPO, FERRAMENTAS E RODAPÉ) --- */
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 45;
+        }
+
         .nav-btn, .pdf-btn, .lab-top-btn {
             flex: 1;
             min-width: 195px;
@@ -1569,32 +1719,16 @@
                 margin: 8px 0 14px 0;
             }
             .obs-box.has-note .obs-print-mirror { display: block !important; }
+            .practice-card .obs-print-mirror:not(:empty) { display: block !important; margin-top: 6px; }
             .dialogues-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
             .dialogue-card { padding: 8px 10px; gap: 6px; }
             .dialogue-line { padding: 5px 7px; }
             table.phrases-table td, table.phrases-table th { padding: 6px 8px; font-size: 8.2pt; }
-            .embedded-deals-section {
-                border: 1.5px solid #60a5fa !important;
-                padding: 12px !important;
-                margin-top: 16px !important;
-                page-break-before: auto;
-            }
-            .embedded-deal-card {
-                box-shadow: none !important;
-                padding: 12px !important;
-                margin-top: 10px !important;
-            }
-            .embedded-deal-grid {
-                grid-template-columns: 1fr 1fr !important;
-                gap: 10px !important;
-            }
-            .blank-input, .practice-text-input {
-                border: none !important;
-                border-bottom: 1px solid #475569 !important;
-                border-radius: 0 !important;
-                background: transparent !important;
-                padding: 2px 4px !important;
-            }
+            .embedded-deals-section { border: 1.5px solid #93c5fd !important; padding: 12px !important; margin-top: 16px; }
+            .embedded-deal-card { padding: 10px 12px !important; box-shadow: none !important; }
+            .embedded-deal-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+            .embedded-deal-grid.single-col { grid-template-columns: 1fr !important; }
+            .embedded-deal-pane { padding: 8px 10px !important; }
             tr, .module-welcome, .theme-intro, .nota-dica, .dialogue-card, .story-turn, .quiz-container, .practice-line-item {
                 page-break-inside: avoid;
             }
@@ -1654,7 +1788,7 @@
         </div>
 
         <div id="clearDrawConfirm" class="inline-confirm" style="margin-top:2px;">
-            <span><strong>Apagar todos os desenhos e formas?</strong> Suas observações, exercícios e roteiros serão mantidos.</span>
+            <span><strong>Apagar todos os desenhos e formas?</strong> Suas observações escritas e roteiros serão mantidos.</span>
             <div style="display:flex; gap:8px;">
                 <button class="confirm-yes" onclick="confirmClearDrawings()">Sim, apagar desenhos</button>
                 <button class="confirm-no" onclick="hideClearDrawConfirm()">Cancelar</button>
@@ -1669,199 +1803,190 @@
         <!-- BOTÕES SUPERIORES: MENU PRINCIPAL + LAB DE NEGOCIAÇÃO + PDF -->
         <div class="top-actions">
             <button class="nav-btn" onclick="location.href='https://espaco-liberdade.github.io/inglesipa/'">← Voltar ao Menu Principal</button>
-            <button id="labTopBtn" class="lab-top-btn" onclick="toggleLabStudio()" title="Pratique negociações reais em inglês com medidor Win-Win ou monte seu próprio roteiro persuasivo para o PDF">
+            <button id="labTopBtn" class="lab-top-btn" onclick="toggleLabStudio()" title="Simulador de Negociação Win-Win + Montador de Roteiro Persuasivo para embutir no material e no PDF">
                 🤝 Lab de Negociação <span id="labCountPill" class="lab-count-pill">0</span>
             </button>
             <button class="pdf-btn" onclick="printWithNotes()">📄 Salvar como PDF (A4) com Marcações</button>
         </div>
 
-        <!-- ==================== LAB INTERATIVO: SIMULADOR & MONTADOR DE NEGOCIAÇÃO ==================== -->
-        <div id="labStudioPanel" class="lab-studio-panel" aria-label="Laboratório interativo de Comunicação Persuasiva e Negociação">
+        <!-- ==================== LAB INTERATIVO DE NEGOCIAÇÃO & PERSUASÃO ==================== -->
+        <section id="labStudioPanel" class="lab-studio-panel" aria-label="Laboratório Interativo de Negociação e Persuasão">
             <div class="lab-studio-header">
                 <div>
-                    <div class="lab-studio-title">🤝 Lab de Negociação &amp; Persuasão — Pratique em Tempo Real e Salve no PDF</div>
-                    <div class="lab-studio-sub">Treine negociações reais com medidor <strong>Win-Win</strong> e feedback de coaching, ou monte seu próprio roteiro persuasivo com as frases da Aula 48!</div>
+                    <div class="lab-studio-title">🤝 Lab de Negociação &amp; Persuasão Interativo</div>
+                    <div class="lab-studio-sub">Treine negociações reais em inglês com medidor <strong>Win-Win</strong> ou monte seu próprio roteiro persuasivo para embutir no final da aula e no PDF!</div>
                 </div>
-                <button class="toolbar-btn" onclick="toggleLabStudio()">✕ Fechar Lab</button>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button id="jumpToDealsBtn" class="toolbar-btn" onclick="scrollToEmbeddedDeals()" style="display:none;">⬇️ Ver Roteiros Salvos</button>
+                    <button class="toolbar-btn" onclick="toggleLabStudio()">✕ Fechar Lab</button>
+                </div>
             </div>
 
-            <!-- SELETOR DE ABAS DO LAB -->
-            <div class="lab-tabs" role="tablist">
+            <!-- ABAS DO LAB -->
+            <div class="lab-tabs">
                 <button id="tabBtnSim" class="lab-tab-btn active" onclick="switchLabTab('sim')">🎭 Simulador de Negociação (Win-Win)</button>
                 <button id="tabBtnBuilder" class="lab-tab-btn" onclick="switchLabTab('builder')">🛠️ Montador de Roteiro &amp; Pitch Persuasivo</button>
             </div>
 
-            <!-- ===== ABA 1: SIMULADOR INTERATIVO DE NEGOCIAÇÃO ===== -->
+            <!-- ABA 1: SIMULADOR INTERATIVO -->
             <div id="labPaneSim" class="lab-pane active">
                 <div class="sim-scenarios-row">
                     <button id="scBtn_salary" class="sim-scenario-btn selected" onclick="startScenario('salary')">
-                        <span class="sim-sc-title">💼 1. Aumento Salarial</span>
-                        <span class="sim-sc-desc">Negocie um reajuste com sua diretora (Sarah) usando dados e propostas win-win.</span>
+                        <span class="sim-sc-title">💼 Aumento Salarial</span>
+                        <span class="sim-sc-desc">Negocie revisão de salário com sua diretora usando dados.</span>
                     </button>
                     <button id="scBtn_car" class="sim-scenario-btn" onclick="startScenario('car')">
-                        <span class="sim-sc-title">🚗 2. Carro Usado</span>
-                        <span class="sim-sc-desc">Negocie preço, pneus e garantia com o vendedor (Dave) sem perder o acordo.</span>
+                        <span class="sim-sc-title">🚗 Carro Usado</span>
+                        <span class="sim-sc-desc">Busque desconto e garantia sem quebrar o rapport.</span>
                     </button>
                     <button id="scBtn_project" class="sim-scenario-btn" onclick="startScenario('project')">
-                        <span class="sim-sc-title">📅 3. Prazo &amp; Escopo</span>
-                        <span class="sim-sc-desc">Convença um cliente exigente (Robert) a aceitar um lançamento em fases.</span>
+                        <span class="sim-sc-title">📅 Prazo com Cliente</span>
+                        <span class="sim-sc-desc">Renegocie um prazo apertado propondo entrega em fases.</span>
                     </button>
                 </div>
 
-                <!-- MEDIDOR WIN-WIN DE RAPPORT E ACORDO -->
                 <div class="sim-meter-box">
                     <div class="sim-meter-top">
-                        <span id="simRoundLabel">Rodada 1 de 3 · Cenário: Aumento Salarial</span>
-                        <span id="simMeterValue" style="color:#0f766e;">🤝 Índice Win-Win: 50%</span>
+                        <span id="simRoundLabel">Rodada 1 de 3 · 💼 Negociação de Aumento Salarial</span>
+                        <span id="simMeterValue" style="color:#b45309;">🤝 Índice Win-Win: 50%</span>
                     </div>
                     <div class="sim-meter-track">
                         <div id="simMeterFill" class="sim-meter-fill" style="width:50%;"></div>
                     </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px;">
+                        <button id="simPtToggleBtn" class="toolbar-btn" onclick="toggleSimPtSubtitles()">👁️ Ocultar Tradução PT</button>
+                        <button class="toolbar-btn" onclick="restartCurrentScenario()">↺ Reiniciar Cenário</button>
+                    </div>
                 </div>
 
-                <!-- PALCO DA CONVERSA -->
                 <div class="sim-stage-card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-                        <strong id="simStageHeading" style="color:#1e3a8a; font-size:0.95rem;">💬 Negociação em andamento</strong>
-                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                            <button type="button" class="ltool-btn" onclick="toggleSimPtSubtitles()" id="simPtToggleBtn">👁️ Ocultar Tradução PT</button>
-                            <button type="button" class="ltool-btn" onclick="restartCurrentScenario()">↺ Reiniciar Cenário</button>
-                        </div>
-                    </div>
-
                     <div id="simChatLog" class="sim-chat-log"></div>
                     <div id="simOptionsWrap" class="sim-options-wrap"></div>
                     <div id="simCoachBox" class="sim-coach-box"></div>
 
-                    <div id="simNextRow" style="display:none; margin-top:12px; justify-content:flex-end;">
-                        <button type="button" class="lab-action-btn translate" onclick="advanceSimRound()">Próxima Rodada →</button>
+                    <div id="simNextRow" style="display:none; justify-content:flex-end; margin-top:12px;">
+                        <button class="lab-action-btn translate" onclick="advanceSimRound()">Próxima Rodada →</button>
                     </div>
 
                     <div id="simResultBanner" class="sim-result-banner">
-                        <div id="simResultTitle" style="font-size:1.05rem; font-weight:800; color:#065f46; margin-bottom:5px;"></div>
-                        <p id="simResultDesc" style="font-size:0.9rem; margin-bottom:12px; color:#1f2937;"></p>
+                        <h4 id="simResultTitle" style="margin:0 0 6px 0; color:#065f46;">🏆 Resultado</h4>
+                        <p id="simResultDesc" style="margin:0 0 12px 0; font-size:0.92rem;"></p>
                         <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                            <button type="button" class="lab-action-btn primary" onclick="embedCurrentSimulation()">➕ Salvar Simulação no Material Final (e PDF)</button>
-                            <button type="button" class="lab-action-btn speak" onclick="playFullSimulationAudio()">🔊 Ouvir Negociação Completa</button>
-                            <button type="button" class="lab-action-btn secondary" onclick="restartCurrentScenario()">↺ Tentar Novamente</button>
+                            <button class="lab-action-btn primary" onclick="embedCurrentSimulation()">➕ Salvar Simulação no Material Final (e PDF)</button>
+                            <button class="lab-action-btn speak" onclick="playFullSimulationAudio()">🔊 Ouvir Simulação Inteira</button>
+                            <button class="lab-action-btn secondary" onclick="restartCurrentScenario()">↺ Tentar Novamente</button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- ===== ABA 2: MONTADOR DE PROPOSTA & ROTEIRO PERSUASIVO ===== -->
+            <!-- ABA 2: MONTADOR DE ROTEIRO PERSUASIVO -->
             <div id="labPaneBuilder" class="lab-pane">
                 <div class="lab-meta-grid">
-                    <input type="text" id="dealTitleInput" class="lab-input" placeholder="🎯 Objetivo da Negociação / Pitch (ex: Pedir trabalho híbrido, Propor aumento, Fechar cliente...)">
-                    <input type="text" id="dealContextInput" class="lab-input" placeholder="👤 Com quem / Contexto (ex: Gerente, Cliente Internacional, Fornecedor)">
+                    <input type="text" id="dealTitleInput" class="lab-input" placeholder="Título do roteiro (ex: Proposta de Home Office / Negociação de Contrato)">
+                    <input type="text" id="dealContextInput" class="lab-input" placeholder="Objetivo / Interlocutor (ex: Reunião com Gerente - Sexta-feira)">
                 </div>
 
-                <!-- INJETOR RÁPIDO DE FRASES DA AULA 48 -->
+                <!-- Chips de injeção rápida das frases da Aula 48 -->
                 <div class="phrase-injector-bar">
-                    <span class="phrase-injector-title">⚡ Clique para inserir expressões estratégicas da Aula 48 direto no seu roteiro:</span>
+                    <span class="phrase-injector-title">⚡ Clique para inserir expressões da Aula 48 direto no seu roteiro:</span>
                     <div class="phrase-chips-wrap">
-                        <button type="button" class="phrase-chip" onmousedown="event.preventDefault()" onclick="injectLessonPhrase('I believe that ')">+ I believe that...</button>
-                        <button type="button" class="phrase-chip" onmousedown="event.preventDefault()" onclick="injectLessonPhrase('Consider the benefits of ')">+ Consider the benefits...</button>
-                        <button type="button" class="phrase-chip" onmousedown="event.preventDefault()" onclick="injectLessonPhrase('Wouldn\'t you agree that ')">+ Wouldn't you agree...</button>
-                        <button type="button" class="phrase-chip" onmousedown="event.preventDefault()" onclick="injectLessonPhrase('The evidence suggests that ')">+ The evidence suggests...</button>
-                        <button type="button" class="phrase-chip" onmousedown="event.preventDefault()" onclick="injectLessonPhrase('I strongly recommend ')">+ I strongly recommend...</button>
-                        <button type="button" class="phrase-chip" onmousedown="event.preventDefault()" onclick="injectLessonPhrase('What if we ')">+ What if we...?</button>
-                        <button type="button" class="phrase-chip" onmousedown="event.preventDefault()" onclick="injectLessonPhrase('Can we meet halfway on ')">+ Can we meet halfway?</button>
-                        <button type="button" class="phrase-chip" onmousedown="event.preventDefault()" onclick="injectLessonPhrase('I\'m willing to compromise on ')">+ Willing to compromise...</button>
-                        <button type="button" class="phrase-chip" onmousedown="event.preventDefault()" onclick="injectLessonPhrase('Let\'s iron out the final details and put it in writing. ')">+ Iron out &amp; put in writing</button>
+                        <button type="button" class="phrase-chip" onclick="injectLessonPhrase('I believe that ')">I believe that...</button>
+                        <button type="button" class="phrase-chip" onclick="injectLessonPhrase('Wouldn\'t you agree that ')">Wouldn't you agree that...?</button>
+                        <button type="button" class="phrase-chip" onclick="injectLessonPhrase('The evidence suggests that ')">The evidence suggests...</button>
+                        <button type="button" class="phrase-chip" onclick="injectLessonPhrase('From my perspective, ')">From my perspective...</button>
+                        <button type="button" class="phrase-chip" onclick="injectLessonPhrase('It makes sense to ')">It makes sense to...</button>
+                        <button type="button" class="phrase-chip" onclick="injectLessonPhrase('What if we ')">What if we...?</button>
+                        <button type="button" class="phrase-chip" onclick="injectLessonPhrase('Can we meet halfway on ')">Can we meet halfway?</button>
+                        <button type="button" class="phrase-chip" onclick="injectLessonPhrase('I\'m willing to compromise on ')">I'm willing to compromise</button>
+                        <button type="button" class="phrase-chip" onclick="injectLessonPhrase('Could you be more flexible on ')">Could you be more flexible?</button>
+                        <button type="button" class="phrase-chip" onclick="injectLessonPhrase('Let\'s iron out the details and put it in writing. ')">Iron out + Put in writing</button>
                     </div>
                 </div>
 
-                <!-- BARRINHA DE FORMATAÇÃO DO ROTEIRO -->
-                <div class="lab-format-bar" role="toolbar" aria-label="Formatação do roteiro de negociação">
+                <!-- Barrinha de Ferramentas de Formatação do Roteiro -->
+                <div class="lab-format-bar" role="toolbar" aria-label="Formatação do roteiro persuasivo">
                     <div class="ltool-group">
-                        <span class="ltool-label">Estilo:</span>
                         <button type="button" class="ltool-btn" onmousedown="event.preventDefault()" onclick="applyLabFormat('bold')" title="Negrito"><strong>B</strong></button>
                         <button type="button" class="ltool-btn" onmousedown="event.preventDefault()" onclick="applyLabFormat('italic')" title="Itálico"><em>I</em></button>
                         <button type="button" class="ltool-btn" onmousedown="event.preventDefault()" onclick="applyLabFormat('underline')" title="Sublinhado"><u>U</u></button>
                     </div>
 
                     <div class="ltool-group">
-                        <span class="ltool-label">Fonte:</span>
-                        <button type="button" class="ltool-btn" onmousedown="event.preventDefault()" onclick="changeLabFontSize(-1)" title="Diminuir fonte">A-</button>
-                        <span id="labFontSizeReadout" class="ltool-size-readout">15px</span>
-                        <button type="button" class="ltool-btn" onmousedown="event.preventDefault()" onclick="changeLabFontSize(1)" title="Aumentar fonte">A+</button>
-                    </div>
-
-                    <div class="ltool-group">
                         <span class="ltool-label">Cor:</span>
-                        <button type="button" class="lcolor-dot" style="background:#dc2626;" onmousedown="event.preventDefault()" onclick="applyLabColor('#dc2626')" title="Vermelho (Ponto Crítico / Limite)"></button>
-                        <button type="button" class="lcolor-dot" style="background:#2563eb;" onmousedown="event.preventDefault()" onclick="applyLabColor('#2563eb')" title="Azul (Argumento Lógico)"></button>
-                        <button type="button" class="lcolor-dot" style="background:#16a34a;" onmousedown="event.preventDefault()" onclick="applyLabColor('#16a34a')" title="Verde (Benefício Win-Win)"></button>
-                        <button type="button" class="lcolor-dot" style="background:#9333ea;" onmousedown="event.preventDefault()" onclick="applyLabColor('#9333ea')" title="Roxo (Phrasal Verb / Expressão)"></button>
-                        <button type="button" class="lcolor-dot" style="background:#1e293b;" onmousedown="event.preventDefault()" onclick="applyLabColor('#1e293b')" title="Preto Padrão"></button>
+                        <button type="button" class="lcolor-dot" style="background:#1e293b;" onmousedown="event.preventDefault()" onclick="applyLabColor('#1e293b')" title="Preto"></button>
+                        <button type="button" class="lcolor-dot" style="background:#dc2626;" onmousedown="event.preventDefault()" onclick="applyLabColor('#dc2626')" title="Vermelho (Alerta/Limite)"></button>
+                        <button type="button" class="lcolor-dot" style="background:#1d4ed8;" onmousedown="event.preventDefault()" onclick="applyLabColor('#1d4ed8')" title="Azul (Argumento)"></button>
+                        <button type="button" class="lcolor-dot" style="background:#0f766e;" onmousedown="event.preventDefault()" onclick="applyLabColor('#0f766e')" title="Verde (Acordo)"></button>
+                        <button type="button" class="lcolor-dot" style="background:#7c3aed;" onmousedown="event.preventDefault()" onclick="applyLabColor('#7c3aed')" title="Roxo (Phrasal Verb)"></button>
                     </div>
 
                     <div class="ltool-group">
                         <span class="ltool-label">Grifar:</span>
-                        <button type="button" class="lhl-chip" style="background:#fef08a;" onmousedown="event.preventDefault()" onclick="applyLabHighlight('#fef08a')" title="Grifar Amarelo">A</button>
-                        <button type="button" class="lhl-chip" style="background:#bbf7d0;" onmousedown="event.preventDefault()" onclick="applyLabHighlight('#bbf7d0')" title="Grifar Verde">A</button>
-                        <button type="button" class="lhl-chip" style="background:#bae6fd;" onmousedown="event.preventDefault()" onclick="applyLabHighlight('#bae6fd')" title="Grifar Azul">A</button>
+                        <button type="button" class="lhl-chip" style="background:#fef08a;" onmousedown="event.preventDefault()" onclick="applyLabHighlight('#fef08a')" title="Grifo Amarelo">A</button>
+                        <button type="button" class="lhl-chip" style="background:#bbf7d0;" onmousedown="event.preventDefault()" onclick="applyLabHighlight('#bbf7d0')" title="Grifo Verde">A</button>
+                        <button type="button" class="lhl-chip" style="background:#bfdbfe;" onmousedown="event.preventDefault()" onclick="applyLabHighlight('#bfdbfe')" title="Grifo Azul">A</button>
                         <button type="button" class="lhl-chip" style="background:#ffffff;" onmousedown="event.preventDefault()" onclick="applyLabHighlight('transparent')" title="Remover grifo">✕</button>
                     </div>
 
                     <div class="ltool-group">
-                        <button type="button" class="ltool-btn accent" onmousedown="event.preventDefault()" onclick="openInlineTagComposer()" title="Inserir etiqueta tática (ex: Argumento, Concessão, Limite)">🏷️ + Tática</button>
+                        <span class="ltool-label">Fonte:</span>
+                        <button type="button" class="ltool-btn" onclick="changeLabFontSize(-1)" title="Diminuir fonte">A-</button>
+                        <span id="labFontSizeReadout" class="ltool-size-readout">15px</span>
+                        <button type="button" class="ltool-btn" onclick="changeLabFontSize(1)" title="Aumentar fonte">A+</button>
+                    </div>
+
+                    <div class="ltool-group">
+                        <button type="button" class="ltool-btn accent" onmousedown="event.preventDefault()" onclick="openInlineTagComposer()" title="Inserir etiqueta tática (ex: Pausa estratégica, Tom calmo)">🏷️ + Etiqueta</button>
                         <button type="button" class="ltool-btn" onmousedown="event.preventDefault()" onclick="applyLabFormat('removeFormat')" title="Limpar formatação da seleção">🧹 Limpar</button>
                     </div>
                 </div>
 
-                <!-- COMPOSITOR INLINE DE ETIQUETA TÁTICA (SEM PROMPT) -->
+                <!-- Mini-compositor inline de etiqueta tática -->
                 <div id="inlineTagComposer" class="inline-note-composer">
-                    <strong style="font-size:0.84rem; color:#92400e;">🏷️ Etiqueta tática / pronúncia:</strong>
-                    <input type="text" id="inlineTagText" placeholder="Ex: 🎯 Argumento-chave, ⚖️ Concessão, 🔊 /ˈbɑːtəm laɪn/...">
-                    <button type="button" class="ltool-btn accent" onclick="insertInlineScriptTag()">Inserir no roteiro</button>
+                    <span style="font-size:0.82rem; font-weight:700; color:#92400e;">🏷️ Etiqueta tática:</span>
+                    <input type="text" id="inlineTagText" placeholder="Ex: Pausar 2s / Sorrir / Mostrar gráfico / Tom firme" onkeydown="if(event.key==='Enter'){event.preventDefault(); insertInlineScriptTag();}">
+                    <button type="button" class="ltool-btn accent" onclick="insertInlineScriptTag()">Inserir</button>
                     <button type="button" class="ltool-btn" onclick="closeInlineTagComposer()">Cancelar</button>
                 </div>
 
                 <div id="labTranslateStatus" class="lab-translate-status"></div>
 
-                <!-- EDITORES LADO A LADO: ROTEIRO EM INGLÊS + VERSÃO / TRADUÇÃO PT -->
+                <!-- Editores Lado a Lado: Inglês + Português -->
                 <div class="lab-editors-grid">
                     <div class="lab-editor-col">
                         <div class="lab-col-header">
-                            <span class="lab-col-label">🇺🇸 Meu Roteiro / Pitch em Inglês</span>
-                            <button type="button" class="ltool-btn" onclick="speakDraftScript()">🔊 Ensaiar Áudio</button>
+                            <span class="lab-col-label">🇺🇸 Seu Roteiro / Pitch em Inglês</span>
+                            <button type="button" class="ltool-btn" onclick="speakDraftScript()">🔊 Ensaiar em Voz</button>
                         </div>
-                        <div id="dealOriginalEditor" class="lab-rich-editor" contenteditable="true"
-                             data-placeholder="Escreva ou monte seu roteiro persuasivo em inglês aqui...&#10;&#10;Dica: clique nos botões verdes acima para injetar frases da Aula 48, destaque palavras-chave em cores e clique em '🔊 Ensaiar Áudio' para treinar sua fala!"></div>
+                        <div id="dealOriginalEditor" class="lab-rich-editor" contenteditable="true" data-placeholder="Monte seu roteiro persuasivo ou diálogo de negociação em inglês. Selecione palavras para mudar cor, negrito ou grifar..."></div>
                     </div>
 
                     <div class="lab-editor-col">
                         <div class="lab-col-header">
-                            <span class="lab-col-label">🇧🇷 Versão em Português / Tradução</span>
+                            <span class="lab-col-label">🇧🇷 Versão / Tradução em Português</span>
                             <button type="button" id="autoTranslateBtn" class="ltool-btn accent" onclick="autoTranslateScript()">🌐 Traduzir Automaticamente</button>
                         </div>
-                        <div id="dealTranslationEditor" class="lab-rich-editor" contenteditable="true"
-                             data-placeholder="Clique em '🌐 Traduzir Automaticamente' ou escreva o resumo em português da sua proposta aqui..."></div>
+                        <div id="dealTranslationEditor" class="lab-rich-editor" contenteditable="true" data-placeholder="Clique em 'Traduzir Automaticamente' ou escreva sua versão em português aqui..."></div>
                     </div>
                 </div>
 
-                <textarea id="dealNotesInput" class="lab-notes-field" placeholder="📌 Meu Plano B (BATNA) e Limite Mínimo (Bottom Line): o que posso ceder e qual é o mínimo aceitável nesta negociação?"></textarea>
+                <textarea id="dealNotesInput" class="lab-notes-field" placeholder="📌 Estratégia, Limite Mínimo (Bottom Line) e Plano B (BATNA) — opcional (também vai para o PDF)..."></textarea>
 
                 <div class="lab-studio-actions">
-                    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
                         <button type="button" id="embedDealBtn" class="lab-action-btn primary" onclick="saveAndEmbedDeal()">➕ Embutir Roteiro no Material Final (e PDF)</button>
-                        <button type="button" class="lab-action-btn translate" onclick="autoTranslateScript()">🌐 Traduzir</button>
-                        <button type="button" class="lab-action-btn speak" onclick="speakDraftScript()">🔊 Ensaiar Voz</button>
+                        <button type="button" class="lab-action-btn secondary" onclick="clearDealDraft()">🧹 Limpar Rascunho</button>
                     </div>
-                    <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                        <button type="button" class="lab-action-btn secondary" onclick="clearDealDraft()">🧹 Limpar Campos</button>
-                        <button type="button" id="jumpToDealsBtn" class="lab-action-btn secondary" style="display:none;" onclick="scrollToEmbeddedDeals()">⬇️ Ver Roteiros Salvos</button>
-                    </div>
+                    <span style="font-size:0.8rem; color:#64748b; font-weight:600;">💾 Salvo automaticamente no navegador e incluído ao exportar PDF!</span>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- BANNER DO MÓDULO FINAL -->
+        <!-- BANNER DO MÓDULO 8 -->
         <div class="module-welcome">
-            <h2>Módulo 8 (Encerramento): Domínio Comunicativo – Rumo à Maestria! <span class="emoji-large">🏆🤝</span></h2>
-            <p>A última aula de conteúdo novo do curso <strong>Inglês para Autodidatas com o Método IPA</strong>! Vamos dominar a arte de persuadir com elegância e negociar acordos <em>win-win</em> em inglês.</p>
+            <h2>Módulo 8: Prática Integrada e Desafios – Grand Finale do Curso! <span class="emoji-large">🏆🤝</span></h2>
+            <p>A última aula de conteúdo novo do Método IPA! Domine a arte da persuasão ética e da negociação ganha-ganha (Win-Win) para reuniões, entrevistas e decisões reais em inglês.</p>
         </div>
 
         <h1>
@@ -1871,24 +1996,24 @@
 
         <div class="theme-intro">
             <p><strong>Bem-vindo(a) à Aula 48!</strong> <span class="emoji-small">✨</span></p>
-            <p><strong>Objetivo:</strong> Nesta aula, vamos desenvolver habilidades cruciais para a vida pessoal e profissional: a <strong>comunicação persuasiva</strong> e a <strong>negociação</strong> em inglês. Aprenderemos a construir argumentos sólidos, usar linguagem convincente, aplicar <em>phrasal verbs</em> estratégicos e conduzir acordos de forma ética e confiante! <span class="emoji-small">🗣️📈🌍</span></p>
-            <p style="margin-bottom: 0;"><strong>✏️ Livro Interativo Completo:</strong> Toque em <strong>🔊</strong> para ouvir cada expressão e exemplo, use <strong>▶ Ouvir Diálogo</strong> nos 10 mini-diálogos, treine negociações reais no <strong>🤝 Lab de Negociação</strong> (com medidor Win-Win e montador de roteiro salvo no PDF), ou use <strong>✏️ Caneta / Formas</strong> para <strong>travar a tela</strong> e fazer anotações à mão livre!</p>
+            <p><strong>Objetivo:</strong> Nesta aula, vamos desenvolver habilidades cruciais para a vida pessoal e profissional: a <strong>comunicação persuasiva</strong> e a <strong>negociação</strong> em inglês. Aprenderemos a construir argumentos sólidos, usar linguagem convincente, dominar <em>phrasal verbs</em> de acordo e praticar em diálogos e exercícios interativos! <span class="emoji-small">🗣️📈🌍</span></p>
+            <p style="margin-bottom: 0;"><strong>🚀 Recursos Interativos:</strong> Toque em <strong>🔊</strong> para ouvir cada expressão e frase com pronúncia IPA, abra o <strong>🤝 Lab de Negociação</strong> no topo para testar o <strong>Simulador Win-Win</strong> ou montar seu roteiro persuasivo (embutido no PDF!), ou clique em <strong>✏️ Caneta / Formas</strong> para <strong>travar a tela</strong> e fazer anotações livres!</p>
         </div>
 
         <!-- BARRA DE GERENCIAMENTO DAS OBSERVAÇÕES E CANETA -->
         <div class="notes-toolbar">
             <div class="notes-toolbar-status">
                 <span>📝</span>
-                <span id="notesSummary">Salvo automaticamente (0 observações · 0 marcações · 0 roteiros)</span>
+                <span id="notesSummary">Salvo automaticamente (0/7 textos · 0 marcações · 0 roteiros)</span>
             </div>
-            <button class="toolbar-btn pen-cta" onclick="openPenDock('pen')">✏️ Caneta & Formas</button>
+            <button class="toolbar-btn pen-cta" onclick="openPenDock('pen')">✏️ Caneta &amp; Formas</button>
             <button class="toolbar-btn" onclick="openPenDock('highlighter')">🖍️ Marca-texto</button>
-            <button class="toolbar-btn" onclick="toggleLabStudio()">🤝 Lab de Negociação</button>
+            <button class="toolbar-btn" onclick="openLabStudioAndScroll('sim')">🤝 Simulador Win-Win</button>
             <button class="toolbar-btn" onclick="exportNotesTxt()">💾 Exportar Notas (.txt)</button>
             <button class="toolbar-btn danger" onclick="showClearConfirm()">🗑️ Limpar Tudo</button>
 
             <div id="clearConfirmBox" class="inline-confirm">
-                <span><strong>Tem certeza?</strong> Isso apagará todas as suas observações, respostas dos exercícios, marcações e roteiros de negociação salvos da Aula 48.</span>
+                <span><strong>Tem certeza?</strong> Isso apagará todas as observações, respostas dos exercícios, marcações de desenho e roteiros salvos da Aula 48.</span>
                 <div style="display:flex; gap:8px;">
                     <button class="confirm-yes" onclick="confirmClearAll()">Sim, apagar tudo</button>
                     <button class="confirm-no" onclick="hideClearConfirm()">Cancelar</button>
@@ -1898,21 +2023,21 @@
 
         <div id="statusToast" class="toast-banner"></div>
 
-        <!-- ==================== SEÇÃO 48.1: 15 FRASES ESSENCIAIS PARA PERSUASÃO ==================== -->
+        <!-- ==================== SEÇÃO 48.1: COMUNICAÇÃO PERSUASIVA ==================== -->
         <section id="sec-48-1">
-            <h2>48.1 A Arte de Convencer: 15 Frases Essenciais para Persuasão <span class="emoji-small">🎯🔊</span></h2>
-            <p>Comunicação persuasiva é a habilidade de influenciar os outros de forma ética, usando argumentos lógicos, empatia e clareza. Ouça cada expressão e seu exemplo com pronúncia IPA + simplificada:</p>
+            <h2>48.1 A Arte de Convencer: 15 Frases Essenciais para Persuasão <span class="emoji-small">🗣️💡</span></h2>
+            <p>Comunicação persuasiva é a habilidade de influenciar os outros de forma ética, usando argumentos lógicos, empatia e clareza. Clique em <strong>🔊</strong> para ouvir tanto a estrutura quanto a frase completa:</p>
 
             <div class="search-box">
-                <input type="text" id="persuasionSearch" class="search-input" placeholder="🔍 Filtrar nas 15 frases de persuasão (ex: believe, benefits, agree, recommend, evidence, lógica, impacto)..." onkeyup="filterPersuasion()">
+                <input type="text" id="persuasionSearch" class="search-input" placeholder="🔍 Filtrar nas 15 frases de persuasão (ex: believe, benefits, agree, evidence, recommend, lógica, vantagem)..." onkeyup="filterPersuasion()">
             </div>
 
             <div class="table-responsive-wrapper">
                 <table class="phrases-table">
                     <thead>
                         <tr>
-                            <th style="width: 40%;">Expressão Persuasiva + Pronúncia (IPA)</th>
-                            <th style="width: 60%;">Tradução / Uso + Exemplo de Frase (Áudio)</th>
+                            <th style="width: 39%;">Expressão Persuasiva + Pronúncia (IPA)</th>
+                            <th style="width: 61%;">Tradução / Uso + Exemplo Completo (Áudio)</th>
                         </tr>
                     </thead>
                     <tbody id="persuasionTableBody"></tbody>
@@ -1921,18 +2046,18 @@
 
             <div class="obs-box empty-note" data-obs-wrapper="obs_48_1">
                 <div class="obs-header">
-                    <label class="obs-title" for="obs_48_1">📝 Minhas Observações – Seção 48.1 (Comunicação Persuasiva)</label>
+                    <label class="obs-title" for="obs_48_1">📝 Minhas Observações – Seção 48.1 (Persuasão)</label>
                     <span class="obs-save-badge" id="badge_obs_48_1">✓ Salvo no navegador</span>
                 </div>
-                <textarea id="obs_48_1" class="obs-textarea" data-section-name="48.1 Frases de Persuasão" placeholder="Anote aqui 3 argumentos persuasivos reais que você poderia usar em uma reunião ou apresentação..."></textarea>
+                <textarea id="obs_48_1" class="obs-textarea" data-section-name="48.1 Frases para Persuasão" placeholder="Anote aqui frases persuasivas que você usaria no seu trabalho ou crie 2 argumentos reais em inglês..."></textarea>
                 <div class="obs-print-mirror" id="mirror_obs_48_1"></div>
             </div>
         </section>
 
-        <!-- ==================== SEÇÃO 48.2: 15 EXPRESSÕES DE NEGOCIAÇÃO ==================== -->
+        <!-- ==================== SEÇÃO 48.2: A LINGUAGEM DA NEGOCIAÇÃO ==================== -->
         <section id="sec-48-2">
-            <h2>48.2 A Linguagem da Negociação: 15 Expressões e Phrasal Verbs <span class="emoji-small">🤝⚖️</span></h2>
-            <p>Negociação é um processo de discussão para chegar a um acordo. Envolve propostas, contraofertas, concessões e, idealmente, um resultado em que todos ganham (<strong>win-win</strong>):</p>
+            <h2>48.2 A Linguagem da Negociação: 15 Expressões &amp; Phrasal Verbs <span class="emoji-small">🤝📈</span></h2>
+            <p>Negociação é um processo de discussão para chegar a um acordo. Envolve propostas, contraofertas e, idealmente, um resultado em que todos ganham (<strong>win-win</strong>):</p>
 
             <div class="search-box">
                 <input type="text" id="negotiationSearch" class="search-input" placeholder="🔍 Filtrar nas 15 expressões de negociação (ex: bottom line, halfway, compromise, back down, iron out, weigh up, acordo)..." onkeyup="filterNegotiation()">
@@ -1942,8 +2067,8 @@
                 <table class="phrases-table neg-table">
                     <thead>
                         <tr>
-                            <th style="width: 40%;">Expressão / Phrasal Verb + Pronúncia (IPA)</th>
-                            <th style="width: 60%;">Tradução / Uso + Exemplo de Frase (Áudio)</th>
+                            <th style="width: 39%;">Expressão / Phrasal Verb + Pronúncia (IPA)</th>
+                            <th style="width: 61%;">Tradução / Uso + Exemplo Completo (Áudio)</th>
                         </tr>
                     </thead>
                     <tbody id="negotiationTableBody"></tbody>
@@ -1952,10 +2077,10 @@
 
             <div class="obs-box empty-note" data-obs-wrapper="obs_48_2">
                 <div class="obs-header">
-                    <label class="obs-title" for="obs_48_2">📝 Minhas Observações – Seção 48.2 (Linguagem da Negociação)</label>
+                    <label class="obs-title" for="obs_48_2">📝 Minhas Observações – Seção 48.2 (Negociação e Phrasal Verbs)</label>
                     <span class="obs-save-badge" id="badge_obs_48_2">✓ Salvo no navegador</span>
                 </div>
-                <textarea id="obs_48_2" class="obs-textarea" data-section-name="48.2 Linguagem da Negociação" placeholder="Anote os phrasal verbs de negociação que você quer memorizar (back down, come up with, iron out, weigh up)..."></textarea>
+                <textarea id="obs_48_2" class="obs-textarea" data-section-name="48.2 Linguagem da Negociação" placeholder="Anote suas expressões favoritas de negociação (bottom line, meet halfway, iron out, weigh up)..."></textarea>
                 <div class="obs-print-mirror" id="mirror_obs_48_2"></div>
             </div>
         </section>
@@ -1963,32 +2088,32 @@
         <!-- ==================== SEÇÃO 48.3: 10 MINI-DIÁLOGOS EM AÇÃO ==================== -->
         <section id="sec-48-3">
             <h2>48.3 Mini-Diálogos em Ação (10 Situações Reais) <span class="emoji-small">💬🔊</span></h2>
-            <p>Veja como persuasão e negociação aparecem em situações reais do trabalho e do cotidiano. Clique em <strong>▶ Ouvir Diálogo</strong> para escutar as duas falas em sequência:</p>
+            <p>Veja como persuasão e negociação acontecem no trabalho, em compras e na rotina. Clique em <strong>▶ Ouvir Diálogo</strong> para escutar as duas falas em sequência:</p>
 
             <div class="search-box">
-                <input type="text" id="dialogueSearch" class="search-input" placeholder="🔍 Filtrar nos 10 mini-diálogos (ex: software, dishes, deadline, carro, brainstorming, beach, discount, contrato)..." onkeyup="filterDialogues()">
+                <input type="text" id="dialogueSearch" class="search-input" placeholder="🔍 Filtrar nos 10 mini-diálogos (ex: software, dishes, deadline, car, beach, discount, contract)..." onkeyup="filterDialogues()">
             </div>
 
             <div id="dialoguesGrid" class="dialogues-grid"></div>
 
             <div class="obs-box empty-note" data-obs-wrapper="obs_48_3">
                 <div class="obs-header">
-                    <label class="obs-title" for="obs_48_3">📝 Minhas Observações – Seção 48.3 (10 Mini-Diálogos em Ação)</label>
+                    <label class="obs-title" for="obs_48_3">📝 Minhas Observações – Seção 48.3 (10 Mini-Diálogos)</label>
                     <span class="obs-save-badge" id="badge_obs_48_3">✓ Salvo no navegador</span>
                 </div>
-                <textarea id="obs_48_3" class="obs-textarea" data-section-name="48.3 Mini-Diálogos" placeholder="Anote expressões interessantes dos diálogos ou simule um mini-diálogo de negociação próprio..."></textarea>
+                <textarea id="obs_48_3" class="obs-textarea" data-section-name="48.3 Mini-Diálogos em Ação" placeholder="Anote aqui expressões úteis dos diálogos ou adapte um deles para a sua realidade..."></textarea>
                 <div class="obs-print-mirror" id="mirror_obs_48_3"></div>
             </div>
         </section>
 
         <!-- ==================== TAREFA EXTRA: DIÁLOGO ANA & MARK + QUIZ ==================== -->
-        <section id="sec-extra" class="extra-task">
+        <section id="tarefa-extra" class="extra-task">
             <h3 style="margin-top:0; border-left-color: var(--purple); color: #6c3483;">Tarefa Extra: Negociando Horário Flexível, Áudio e Quiz Interativo <span class="emoji-small">✍️🎧</span></h3>
-            <p>Leia e escute o diálogo abaixo, no qual uma funcionária (<strong>Ana</strong>) negocia horários de trabalho flexíveis com seu gerente (<strong>Mark</strong>). Preste atenção nas estratégias de persuasão e negociação usadas e tente traduzir o diálogo na caixa abaixo!</p>
+            <p>Leia e escute o diálogo abaixo, onde uma colaboradora (<strong>Ana</strong>) negocia trabalho remoto com seu gerente (<strong>Mark</strong>). Observe as expressões de persuasão e negociação destacadas e faça sua tradução na caixa de anotações!</p>
 
             <div class="story-card">
                 <div class="story-header">
-                    <strong style="color: #6c3483;">💼 Negotiation Dialogue: Ana & Mark (Flexible Work Hours)</strong>
+                    <strong style="color: #6c3483;">💼 Dialogue: Ana &amp; Mark — Negotiating Flexible Work Hours</strong>
                     <button id="storyAudioBtn" class="audio-btn-pill" onclick="toggleStoryAudio()">🔊 Ouvir Diálogo Completo</button>
                 </div>
 
@@ -1998,152 +2123,771 @@
             <div class="quiz-container">
                 <div class="quiz-question">
                     <p><strong>Quiz 1 (Compreensão da Negociação):</strong> What is Ana's counter-proposal to her manager's concern about team collaboration?</p>
-                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! Ana não abriu mão da proposta; ela sugeriu um teste prático.')">a) She agrees to come to the office every day.</button>
-                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! Ela está negociando seu próprio cronograma de dois dias por semana em casa.')">b) She suggests the entire team should work from home.</button>
-                    <button class="quiz-btn" onclick="checkQuiz(this, true, 'q1', 'Perfeito! Ana usou uma ótima tática de negociação: &ldquo;What if we try a one-month trial period?&rdquo; — uma proposta de baixo risco e ganha-ganha (win-win)!')">c) She proposes a one-month trial period to test the new schedule.</button>
-                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! Ela validou a preocupação de Mark dizendo: &ldquo;That&rsquo;s a reasonable concern.&rdquo;')">d) She says collaboration is not important for her role.</button>
-                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! Não houve menção alguma a redução de salário.')">e) She offers to take a pay cut in exchange for flexibility.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! Ela manteve a ideia do trabalho flexível, mas adaptou a forma de testar.')">a) She agrees to come to the office every day.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! Ela propôs trabalhar de casa dois dias por semana para testar seu próprio caso primeiro.')">b) She suggests the entire team should work from home.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, true, 'q1', 'Perfeito! Ana validou a preocupação de Mark (&ldquo;That\'s a reasonable concern&rdquo;) e propôs um período de testes de um mês (&ldquo;one-month trial period&rdquo;) como solução ganha-ganha (win-win)!')">c) She proposes a one-month trial period to test the new schedule.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! Pelo contrário, ela reconheceu que a colaboração da equipe é uma preocupação totalmente razoável.')">d) She says collaboration is not important for her role.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! Ela não mencionou redução de salário em nenhum momento.')">e) She offers to take a pay cut in exchange for flexibility.</button>
                     <div id="feedback-q1" class="quiz-feedback"></div>
                 </div>
 
                 <div class="quiz-question">
-                    <p><strong>Quiz 2 (Vocabulário Estratégico):</strong> No final, Mark diz: <em>"Let's <strong>talk it over</strong> again tomorrow after I review the possibilities."</em> O que significa <strong>talk it over</strong>?</p>
-                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q2', 'Incorreto! Encerrar sem acordo não é &ldquo;talk it over&rdquo;.')">a) Encerrar o assunto definitivamente e recusar a ideia.</button>
-                    <button class="quiz-btn" onclick="checkQuiz(this, true, 'q2', 'Exato! &ldquo;Talk something over&rdquo; significa discutir um assunto com calma e detalhes antes de tomar uma decisão final!')">b) Conversar novamente com calma e discutir os detalhes antes de decidir.</button>
-                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q2', 'Incorreto! Colocar por escrito seria &ldquo;put it in writing&rdquo;.')">c) Assinar o contrato imediatamente sem revisar nada.</button>
+                    <p><strong>Quiz 2 (Vocabulário de Negociação):</strong> No final do diálogo, Mark diz <em>"Let's <strong>talk it over</strong> again tomorrow"</em>. O que o phrasal verb <strong>talk over</strong> significa nesse contexto?</p>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q2', 'Incorreto! Encerrar a conversa recusando seria &ldquo;turn down&rdquo; ou &ldquo;walk away&rdquo;.')">a) Encerrar o assunto definitivamente e recusar o pedido.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, true, 'q2', 'Exato! &ldquo;Talk something over&rdquo; significa conversar com calma e analisar os detalhes de um assunto antes de bater o martelo!')">b) Conversar novamente com calma para analisar os detalhes antes da decisão final.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q2', 'Incorreto! Falar mais alto que alguém seria &ldquo;talk over someone&rdquo; em outro sentido; aqui o objeto é &ldquo;it&rdquo; (o plano).')">c) Falar mais alto para interromper a outra pessoa.</button>
                     <div id="feedback-q2" class="quiz-feedback"></div>
                 </div>
             </div>
 
-            <div class="obs-box empty-note" data-obs-wrapper="obs_48_extra" style="margin-bottom:0;">
+            <div class="obs-box empty-note" data-obs-wrapper="obs_extra" style="margin-bottom:0;">
                 <div class="obs-header">
-                    <label class="obs-title" for="obs_48_extra">📝 Minhas Observações – Tarefa Extra (Tradução de Ana & Mark e Anotações)</label>
-                    <span class="obs-save-badge" id="badge_obs_48_extra">✓ Salvo no navegador</span>
+                    <label class="obs-title" for="obs_extra">📝 Minhas Observações – Tarefa Extra (Tradução de Ana &amp; Mark)</label>
+                    <span class="obs-save-badge" id="badge_obs_extra">✓ Salvo no navegador</span>
                 </div>
-                <textarea id="obs_48_extra" class="obs-textarea" data-section-name="Tarefa Extra (Tradução Ana & Mark)" placeholder="Escreva aqui sua tradução do diálogo entre Ana e Mark ou anote as técnicas de persuasão que ela utilizou..."></textarea>
-                <div class="obs-print-mirror" id="mirror_obs_48_extra"></div>
+                <textarea id="obs_extra" class="obs-textarea" data-section-name="Tarefa Extra (Tradução Ana & Mark)" placeholder="Escreva aqui sua tradução do diálogo entre Ana e Mark ou anote estratégias de negociação que chamou sua atenção..."></textarea>
+                <div class="obs-print-mirror" id="mirror_obs_extra"></div>
             </div>
         </section>
 
         <!-- ==================== SEÇÃO 48.4: ATIVIDADES PRÁTICAS E INTERATIVAS ==================== -->
-        <section id="sec-48-4" class="practice-section">
-            <h3 style="margin-top:0; border-left-color: #d97706; color: #92400e;">48.4 Atividades Práticas e Interativas <span class="emoji-small">✍️🗣️</span></h3>
-            <p>Todas as respostas que você preencher abaixo ficam <strong>salvas automaticamente</strong> no navegador e também aparecem quando você gerar seu PDF!</p>
+        <section id="exercicios-finais" class="practice-section">
+            <h3 style="margin-top:0; border-left-color: #f59e0b; color: #b45309;">48.4 Atividades Práticas e Interativas <span class="emoji-small">✍️🗣️</span></h3>
+            <p>Todas as 5 partes das atividades práticas da Aula 48 agora são interativas e salvas automaticamente no seu navegador (e saem no PDF!):</p>
 
             <!-- PARTE 1: COMPLETE AS LACUNAS -->
             <div class="practice-card">
                 <h4 style="margin-top:0; color:#b45309;">Parte 1: Complete as Lacunas (Modais, Condicionais e Phrasal Verbs)</h4>
-                <p style="font-size:0.9rem; color:var(--muted);">Digite a forma correta em cada espaço e clique em <strong>✓ Corrigir Parte 1</strong> para ver seu resultado na hora.</p>
+                <p style="font-size:0.9rem;">Digite a forma apropriada em cada espaço e clique em <strong>Verificar Respostas</strong>:</p>
 
                 <div id="blanksContainer"></div>
 
                 <div class="check-btn-row">
-                    <button class="toolbar-btn pen-cta" onclick="checkPart1Blanks()">✓ Corrigir Parte 1</button>
-                    <button class="toolbar-btn" onclick="togglePart1Answers()">👁️ Ver/Ocultar Gabarito Sugerido</button>
-                    <button class="toolbar-btn" onclick="resetPart1Blanks()">↺ Limpar Lacunas</button>
+                    <button class="lab-action-btn primary" onclick="checkPart1Blanks()">✅ Verificar Respostas</button>
+                    <button class="lab-action-btn secondary" onclick="togglePart1Answers()">👁️ Ver Gabarito Sugerido</button>
+                    <button class="lab-action-btn secondary" onclick="resetPart1Blanks()">↺ Limpar Lacunas</button>
                 </div>
-                <div id="part1ScoreFeedback" class="quiz-feedback"></div>
-                <div id="part1AnswersBox" class="suggested-answer-box">
-                    <strong>Gabarito Sugerido (Parte 1):</strong>
-                    1. <em>might agree</em> ·
-                    2. <em>should prepare</em> ·
-                    3. <em>were / wouldn't back down</em> ·
-                    4. <em>come up with</em> ·
-                    5. <em>May</em> ·
-                    6. <em>don't meet / will have to walk away</em> ·
-                    7. <em>should talk over</em> (ou <em>needs to talk over / talked over</em>) ·
-                    8. <em>don't have to</em> (conselho) / <em>mustn't</em> (regra) ·
-                    9. <em>invested / could increase</em> ·
-                    10. <em>iron out</em>.
+                <div id="part1ScoreFeedback" class="quiz-feedback" style="margin-top:10px;"></div>
+                <div id="part1AnswersBox" class="suggested-answer-box" style="margin-top:10px;">
+                    <strong>Gabarito Sugerido (Parte 1):</strong> 1. <em>might agree</em> · 2. <em>should prepare</em> · 3. <em>were / wouldn't back down</em> · 4. <em>come up with</em> · 5. <em>May</em> · 6. <em>don't meet / will have to walk away</em> · 7. <em>should talk over / needs to talk over</em> · 8. <em>don't have to</em> (conselho) ou <em>mustn't</em> (regra) · 9. <em>invested / could increase</em> · 10. <em>iron out</em>.
                 </div>
             </div>
 
             <!-- PARTE 2: MINI-DIÁLOGOS DE NEGOCIAÇÃO -->
             <div class="practice-card">
-                <h4 style="margin-top:0; color:#b45309;">Parte 2: Mini-Diálogos de Negociação (Crie suas Respostas)</h4>
-                <p style="font-size:0.9rem; color:var(--muted);">Ouça a fala de <strong>A</strong> e escreva uma resposta estratégica e educada para <strong>B</strong> em inglês:</p>
-
-                <div id="part2Container"></div>
-
-                <div class="check-btn-row">
-                    <button class="toolbar-btn" onclick="toggleGroupAnswers('p2')">💡 Ver/Ocultar Exemplos de Resposta</button>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                    <h4 style="margin:0; color:#b45309;">Parte 2: Mini-Diálogos de Negociação</h4>
+                    <button class="toolbar-btn" onclick="toggleGroupAnswers('p2')">💡 Mostrar / Ocultar Exemplos com Áudio</button>
                 </div>
+                <p style="font-size:0.9rem;">Crie respostas educadas e estratégicas para continuar cada negociação:</p>
+                <div id="part2Container"></div>
             </div>
 
             <!-- PARTE 3: TRADUÇÕES COM TOM PERSUASIVO -->
             <div class="practice-card">
-                <h4 style="margin-top:0; color:#b45309;">Parte 3: Traduções com Tom Persuasivo (10 Frases)</h4>
-                <p style="font-size:0.9rem; color:var(--muted);">Traduza as frases abaixo para o inglês mantendo um tom elegante e persuasivo:</p>
-
-                <div id="part3Container"></div>
-
-                <div class="check-btn-row">
-                    <button class="toolbar-btn" onclick="toggleGroupAnswers('p3')">💡 Ver/Ocultar Sugestões de Tradução (com Áudio)</button>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                    <h4 style="margin:0; color:#b45309;">Parte 3: Traduções com Tom Persuasivo (10 Frases)</h4>
+                    <button class="toolbar-btn" onclick="toggleGroupAnswers('p3')">💡 Mostrar / Ocultar Sugestões com Áudio</button>
                 </div>
+                <p style="font-size:0.9rem;">Traduza as frases abaixo para o inglês mantendo a firmeza e a elegância persuasiva:</p>
+                <div id="part3Container"></div>
             </div>
 
             <!-- PARTE 4: DIÁLOGO DE NEGOCIAÇÃO -->
             <div class="practice-card">
                 <div class="obs-header">
                     <h4 style="margin:0; color:#b45309;">Parte 4: Diálogo de Negociação (100–120 palavras)</h4>
-                    <span id="wc_part4" class="word-counter">0 palavras</span>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span id="wc_part4" class="word-counter">0 palavras (meta: 100–120)</span>
+                        <span class="obs-save-badge" id="badge_ex_part4">✓ Salvo</span>
+                    </div>
                 </div>
-                <p style="font-size:0.92rem;">Escreva um diálogo entre um comprador e um vendedor negociando o preço de um carro usado. Use pelo menos <strong>3 expressões de negociação</strong> aprendidas na aula (ex: <em>bottom line, meet halfway, flexible, final offer, it's a deal</em>).</p>
-                <textarea id="ex_part4" class="obs-textarea" data-section-name="Parte 4 - Diálogo de Negociação (Carro Usado)" data-word-min="100" data-word-max="120" style="min-height:130px;" placeholder="Buyer: I really like this car, but could you be more flexible on the price?&#10;Seller: ..."></textarea>
+                <p style="font-size:0.9rem;">Escreva um diálogo entre um comprador e um vendedor negociando o preço de um carro usado. Use pelo menos <strong>3 expressões de negociação</strong> da aula:</p>
+                <textarea id="ex_part4" class="obs-textarea" data-word-min="100" data-word-max="120" data-section-name="Parte 4: Diálogo de Negociação (Carro Usado)" placeholder="Buyer: Hello! I'm interested in this car, could you be more flexible on the price?..." style="min-height:115px;"></textarea>
                 <div class="obs-print-mirror" id="mirror_ex_part4"></div>
             </div>
 
             <!-- PARTE 5: PARÁGRAFO PERSUASIVO -->
-            <div class="practice-card">
+            <div class="practice-card" style="margin-bottom:0;">
                 <div class="obs-header">
                     <h4 style="margin:0; color:#b45309;">Parte 5: Parágrafo Persuasivo (80–100 palavras)</h4>
-                    <span id="wc_part5" class="word-counter">0 palavras</span>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span id="wc_part5" class="word-counter">0 palavras (meta: 80–100)</span>
+                        <span class="obs-save-badge" id="badge_ex_part5">✓ Salvo</span>
+                    </div>
                 </div>
-                <p style="font-size:0.92rem;">Escreva um parágrafo tentando convencer seu chefe a aprovar um novo projeto ou ideia que você tem. Use linguagem persuasiva e pelo menos <strong>2 modais/condicionais</strong> (<em>should, could, might, if we...</em>).</p>
-                <textarea id="ex_part5" class="obs-textarea" data-section-name="Parte 5 - Parágrafo Persuasivo" data-word-min="80" data-word-max="100" style="min-height:120px;" placeholder="I strongly believe that adopting this new workflow could increase our team's productivity..."></textarea>
+                <p style="font-size:0.9rem;">Escreva um parágrafo tentando convencer seu chefe a aprovar um novo projeto ou ideia que você tem. Use linguagem persuasiva e pelo menos <strong>2 modais/condicionais</strong>:</p>
+                <textarea id="ex_part5" class="obs-textarea" data-word-min="80" data-word-max="100" data-section-name="Parte 5: Parágrafo Persuasivo (Novo Projeto)" placeholder="From my perspective, implementing this new workflow makes sense for the whole team. If we invest..." style="min-height:110px;"></textarea>
                 <div class="obs-print-mirror" id="mirror_ex_part5"></div>
             </div>
         </section>
 
-        <!-- ==================== CONCLUSÃO DO CURSO ==================== -->
-        <section id="conclusao">
-            <h3>Conclusão da Aula 48 e Encerramento do Curso <span class="emoji-small">🥳🏆</span></h3>
-            <div class="nota-dica">
-                <p><strong>Parabéns por concluir a Aula 48!</strong> Você adquiriu ferramentas valiosas para comunicar suas ideias de forma mais convincente, ética e eficaz em diversas situações pessoais e profissionais, incluindo negociações complexas. Lembre-se de que a prática constante dessas habilidades em contextos reais é o que levará à maestria.</p>
-                <p style="margin-bottom:0;">Esta foi a <strong>última aula de conteúdo novo</strong> do curso <strong>"INGLÊS PARA AUTODIDATAS COM O MÉTODO IPA"</strong>! Esperamos que você tenha aproveitado toda essa jornada de aprendizado. Continue praticando seus argumentos, conduzindo negociações confiantes e explorando o idioma todos os dias. <strong>Good luck &amp; Congratulations!</strong> <span class="emoji-small">🌟🏆🎉</span></p>
-            </div>
-
-            <div class="obs-box empty-note" data-obs-wrapper="obs_final">
-                <div class="obs-header">
-                    <label class="obs-title" for="obs_final">📝 Observações Gerais e Reflexão Final da Aula 48</label>
-                    <span class="obs-save-badge" id="badge_obs_final">✓ Salvo no navegador</span>
-                </div>
-                <textarea id="obs_final" class="obs-textarea" data-section-name="Resumo Geral da Aula 48" placeholder="Espaço livre para suas anotações finais da Aula 48 e sua celebração por concluir todas as aulas do curso..."></textarea>
-                <div class="obs-print-mirror" id="mirror_obs_final"></div>
-            </div>
-        </section>
-
-        <!-- ==================== SEÇÃO FINAL: MEUS ROTEIROS & SIMULAÇÕES DE NEGOCIAÇÃO (FICA NO MATERIAL E NO PDF!) ==================== -->
+        <!-- ==================== MEUS ROTEIROS & SIMULAÇÕES EMBUTIDOS (MATERIAL FINAL + PDF) ==================== -->
         <section id="embeddedDealsSection" class="embedded-deals-section is-empty">
             <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-                <h2 style="margin:0; border:none; padding:0; color:#1e3a8a;">🤝 Meus Roteiros &amp; Simulações de Negociação (Aula 48)</h2>
-                <button class="toolbar-btn" style="background:#eff6ff; border-color:#93c5fd; color:#1e40af;" onclick="openLabStudioAndScroll('builder')">➕ Novo Roteiro / Simulação</button>
+                <h2 style="margin:0; border:none; padding:0; color:#1e3a8a;">🤝 Meus Roteiros &amp; Simulações de Negociação <span class="emoji-small">📄✨</span></h2>
+                <button class="toolbar-btn" onclick="openLabStudioAndScroll('builder')" style="border-color:#93c5fd; color:#1d4ed8;">+ Abrir Lab de Negociação</button>
             </div>
-            <p id="embeddedDealsEmptyMsg" style="margin:10px 0 0 0; font-size:0.92rem; color:var(--muted);">
-                Nenhum roteiro ou simulação salvo ainda. Clique em <strong>🤝 Lab de Negociação</strong> no topo da aula para praticar no Simulador Win-Win ou montar seu próprio roteiro persuasivo e incorporá-lo aqui (e no seu PDF final!).
+            <p id="embeddedDealsEmptyMsg" style="margin:10px 0 0 0; font-size:0.92rem; color:#475569;">
+                Nenhum roteiro ou simulação salvo ainda. Clique no botão <strong>🤝 Lab de Negociação</strong> no topo da aula para jogar o <strong>Simulador Win-Win</strong> ou criar seu próprio roteiro persuasivo — tudo o que você salvar aparecerá aqui e será incluído automaticamente no seu <strong>PDF final</strong>!
             </p>
             <div id="embeddedDealsList"></div>
         </section>
 
-        <!-- BOTÕES INFERIORES: MENU PRINCIPAL + LAB DE NEGOCIAÇÃO + PDF -->
+        <!-- ==================== CONCLUSÃO ==================== -->
+        <section id="conclusao">
+            <h3>Conclusão da Aula 48 – Encerramento do Curso! <span class="emoji-small">🥳🏆</span></h3>
+            <div class="nota-dica">
+                <p><strong>Parabéns por concluir a Aula 48!</strong> Você adquiriu ferramentas valiosas para comunicar suas ideias de forma mais convincente e eficaz em diversas situações, incluindo negociações profissionais e pessoais. Lembre-se de que a prática constante dessas habilidades em contextos reais é o que levará à maestria.</p>
+                <p style="margin-bottom:0;">Esta foi a <strong>última aula de conteúdo novo</strong> do curso <strong>"INGLÊS PARA AUTODIDATAS COM O MÉTODO IPA"</strong>! Esperamos que você tenha aproveitado toda a jornada. Continue praticando e explorando o idioma. <strong>Good luck!</strong> <span class="emoji-small">🌟🏆🎉</span></p>
+            </div>
+
+            <div class="obs-box empty-note" data-obs-wrapper="obs_final">
+                <div class="obs-header">
+                    <label class="obs-title" for="obs_final">📝 Observações Gerais e Resumo Final da Aula 48 (e do Curso!)</label>
+                    <span class="obs-save-badge" id="badge_obs_final">✓ Salvo no navegador</span>
+                </div>
+                <textarea id="obs_final" class="obs-textarea" data-section-name="Resumo Geral da Aula 48" placeholder="Registre aqui suas principais conquistas, frases favoritas de negociação e seus próximos objetivos com o inglês..."></textarea>
+                <div class="obs-print-mirror" id="mirror_obs_final"></div>
+            </div>
+        </section>
+
+        <!-- BOTÕES INFERIORES: MENU PRINCIPAL + LAB + PDF -->
         <div class="top-actions" style="margin-top: 26px;">
             <button class="nav-btn" onclick="location.href='https://espaco-liberdade.github.io/inglesipa/'">← Voltar ao Menu Principal</button>
-            <button class="lab-top-btn" onclick="openLabStudioAndScroll('sim')">🤝 Lab de Negociação</button>
+            <button class="lab-top-btn" onclick="openLabStudioAndScroll('sim')">🤝 Abrir Lab de Negociação</button>
             <button class="pdf-btn" onclick="printWithNotes()">📄 Salvar como PDF (A4) com Marcações</button>
         </div>
     </div>
 
     <script>
+        // =========================================================================
+        // 1. BASE INTEGRAL DA AULA 48 (PERSUASÃO + NEGOCIAÇÃO + DIÁLOGOS + PRÁTICAS)
+        // =========================================================================
+        const STORAGE_PREFIX = 'inglesipa_aula48_';
+
+        function stripHtml(str) {
+            return String(str || '').replace(/<[^>]+>/g, '');
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        const persuasionData = [
+            {
+                phrase: "I believe that...",
+                meaning: "Eu acredito que... (para expressar convicção)",
+                exHtml: "<span class=\"example-word\">I believe</span> this is the best course of action.",
+                exPt: "Eu acredito que este é o melhor curso de ação.",
+                ipa: "/aɪ bɪˈliːv ðæt/",
+                phon: "(ái bi-líiv dhét)"
+            },
+            {
+                phrase: "Consider the benefits of...",
+                meaning: "Considere os benefícios de...",
+                exHtml: "<span class=\"example-word\">Consider the benefits of</span> investing in renewable energy.",
+                exPt: "Considere os benefícios de investir em energia renovável.",
+                ipa: "/kənˈsɪdər ðə ˈbenɪfɪts əv/",
+                phon: "(cãn-sê-dãr dhã bé-nã-fêts óv)"
+            },
+            {
+                phrase: "Wouldn't you agree that...?",
+                meaning: "Você não concordaria que...?",
+                exHtml: "<span class=\"example-word\">Wouldn't you agree that</span> we need a better plan?",
+                exPt: "Você não concordaria que precisamos de um plano melhor?",
+                ipa: "/ˈwʊdənt juː əˈɡriː ðæt/",
+                phon: "(uú-dãnt iúu ã-gríi dhét)"
+            },
+            {
+                phrase: "It makes sense to...",
+                meaning: "Faz sentido...",
+                exHtml: "<span class=\"example-word\">It makes sense to</span> review the data before deciding.",
+                exPt: "Faz sentido revisar os dados antes de decidir.",
+                ipa: "/ɪt meɪks sens tuː/",
+                phon: "(êt mêiks séns túu)"
+            },
+            {
+                phrase: "The key is to...",
+                meaning: "O segredo / O fundamental é...",
+                exHtml: "<span class=\"example-word\">The key is to</span> maintain open communication.",
+                exPt: "O segredo é manter a comunicação aberta.",
+                ipa: "/ðə kiː ɪz tuː/",
+                phon: "(dhã kíi êz túu)"
+            },
+            {
+                phrase: "I strongly recommend...",
+                meaning: "Eu recomendo fortemente...",
+                exHtml: "<span class=\"example-word\">I strongly recommend</span> this approach for its efficiency.",
+                exPt: "Eu recomendo fortemente esta abordagem pela sua eficiência.",
+                ipa: "/aɪ ˈstrɔːŋli ˌrekəˈmend/",
+                phon: "(ái strón-gli ré-kã-ménd)"
+            },
+            {
+                phrase: "Have you considered...?",
+                meaning: "Você já considerou...?",
+                exHtml: "<span class=\"example-word\">Have you considered</span> the long-term effects?",
+                exPt: "Você já considerou os efeitos a longo prazo?",
+                ipa: "/hæv juː kənˈsɪdərd/",
+                phon: "(rév iúu cãn-sê-dãrd)"
+            },
+            {
+                phrase: "From my perspective...",
+                meaning: "Da minha perspectiva...",
+                exHtml: "<span class=\"example-word\">From my perspective</span>, this is a major opportunity.",
+                exPt: "Da minha perspectiva, esta é uma grande oportunidade.",
+                ipa: "/frʌm maɪ pərˈspektɪv/",
+                phon: "(frâm mái pãr-spék-têv)"
+            },
+            {
+                phrase: "It's clear that...",
+                meaning: "Está claro que...",
+                exHtml: "<span class=\"example-word\">It's clear that</span> we need to make a change.",
+                exPt: "Está claro que precisamos fazer uma mudança.",
+                ipa: "/ɪts klɪr ðæt/",
+                phon: "(êts clír dhét)"
+            },
+            {
+                phrase: "One advantage is...",
+                meaning: "Uma vantagem é...",
+                exHtml: "<span class=\"example-word\">One advantage</span> of this model <span class=\"example-word\">is</span> its durability.",
+                exPt: "Uma vantagem deste modelo é a sua durabilidade.",
+                ipa: "/wʌn ədˈvæntɪdʒ ɪz/",
+                phon: "(uân éd-vén-têdj êz)"
+            },
+            {
+                phrase: "The evidence suggests...",
+                meaning: "A evidência sugere...",
+                exHtml: "<span class=\"example-word\">The evidence suggests</span> that this is a reliable method.",
+                exPt: "A evidência sugere que este é um método confiável.",
+                ipa: "/ði ˈevɪdəns səˈdʒests/",
+                phon: "(dhí é-vĩ-dãns sã-djésts)"
+            },
+            {
+                phrase: "Let me put it another way...",
+                meaning: "Deixe-me colocar de outra forma...",
+                exHtml: "If you're not convinced, <span class=\"example-word\">let me put it another way</span>.",
+                exPt: "Se você não está convencido, deixe-me colocar de outra forma.",
+                ipa: "/let miː pʊt ɪt əˈnʌðər weɪ/",
+                phon: "(lét míi pút êt ã-nâ-dhãr uêi)"
+            },
+            {
+                phrase: "Think about the impact on...",
+                meaning: "Pense no impacto em...",
+                exHtml: "<span class=\"example-word\">Think about the impact on</span> our team's morale.",
+                exPt: "Pense no impacto na motivação da nossa equipe.",
+                ipa: "/θɪŋk əˈbaʊt ði ˈɪmpækt ɑːn/",
+                phon: "(thênk ã-báut dhí êm-pékt ón)"
+            },
+            {
+                phrase: "I'm confident that...",
+                meaning: "Estou confiante de que...",
+                exHtml: "<span class=\"example-word\">I'm confident that</span> we can meet the deadline.",
+                exPt: "Estou confiante de que podemos cumprir o prazo.",
+                ipa: "/aɪm ˈkɑːnfɪdənt ðæt/",
+                phon: "(áim cón-fĩ-dãnt dhét)"
+            },
+            {
+                phrase: "The most logical choice is...",
+                meaning: "A escolha mais lógica é...",
+                exHtml: "Given the data, <span class=\"example-word\">the most logical choice is</span> option B.",
+                exPt: "Dados os números, a escolha mais lógica é a opção B.",
+                ipa: "/ðə moʊst ˈlɑːdʒɪkl tʃɔɪs ɪz/",
+                phon: "(dhã môust ló-djĩ-cõl tchóis êz)"
+            }
+        ];
+
+        const negotiationData = [
+            {
+                phrase: "Let's make a deal.",
+                meaning: "Vamos fazer um acordo.",
+                exHtml: "We've discussed enough; <span class=\"example-word\">let's make a deal</span>.",
+                exPt: "Já discutimos o suficiente; vamos fazer um acordo.",
+                ipa: "/lets meɪk ə diːl/",
+                phon: "(léts mêik ã díi-õl)"
+            },
+            {
+                phrase: "What's your bottom line?",
+                meaning: "Qual é o seu limite/mínimo aceitável?",
+                exHtml: "<span class=\"example-word\">What's your bottom line</span> on the price?",
+                exPt: "Qual é o seu limite mínimo no preço?",
+                ipa: "/wʌts jɔːr ˈbɑːtəm laɪn/",
+                phon: "(uôts iór bó-tãm láin)"
+            },
+            {
+                phrase: "Can you meet us halfway?",
+                meaning: "Podemos chegar a um meio-termo?",
+                exHtml: "<span class=\"example-word\">Can you meet us halfway</span> on the delivery date?",
+                exPt: "Você pode chegar a um meio-termo na data de entrega?",
+                ipa: "/kæn juː miːt ʌs ˌhæfˈweɪ/",
+                phon: "(kén iúu míit âs réf-uêi)"
+            },
+            {
+                phrase: "That's my final offer.",
+                meaning: "Essa é minha oferta final.",
+                exHtml: "I can't go any lower. <span class=\"example-word\">That's my final offer</span>.",
+                exPt: "Não posso baixar mais. Essa é minha oferta final.",
+                ipa: "/ðæts maɪ ˈfaɪnl ˈɔːfər/",
+                phon: "(dhéts mái fái-nõl ó-fãr)"
+            },
+            {
+                phrase: "I'm willing to compromise.",
+                meaning: "Estou disposto(a) a ceder.",
+                exHtml: "<span class=\"example-word\">I'm willing to compromise</span> on some of the terms.",
+                exPt: "Estou disposto(a) a ceder em alguns dos termos.",
+                ipa: "/aɪm ˈwɪlɪŋ tuː ˈkɑːmprəmaɪz/",
+                phon: "(áim uê-lin túu cóm-prã-máiz)"
+            },
+            {
+                phrase: "What if we...?",
+                meaning: "E se nós...? (para propor)",
+                exHtml: "<span class=\"example-word\">What if we</span> try a different approach?",
+                exPt: "E se nós tentarmos uma abordagem diferente?",
+                ipa: "/wʌt ɪf wiː/",
+                phon: "(uôt êf uíi)"
+            },
+            {
+                phrase: "Could you be more flexible on...?",
+                meaning: "Você poderia ser mais flexível em...?",
+                exHtml: "<span class=\"example-word\">Could you be more flexible on</span> the payment schedule?",
+                exPt: "Você poderia ser mais flexível no cronograma de pagamento?",
+                ipa: "/kʊd juː biː mɔːr ˈfleksəbl ɑːn/",
+                phon: "(cúd iúu bíi mór flék-sã-bõl ón)"
+            },
+            {
+                phrase: "Let's put it in writing.",
+                meaning: "Vamos colocar por escrito.",
+                exHtml: "To avoid misunderstandings, <span class=\"example-word\">let's put it in writing</span>.",
+                exPt: "Para evitar mal-entendidos, vamos colocar por escrito.",
+                ipa: "/lets pʊt ɪt ɪn ˈraɪtɪŋ/",
+                phon: "(léts pút êt în rái-tin)"
+            },
+            {
+                phrase: "To strike a deal",
+                meaning: "Fechar um acordo",
+                exHtml: "They finally <span class=\"example-word\">struck a deal</span> after hours of negotiation.",
+                exPt: "Eles finalmente fecharam um acordo após horas de negociação.",
+                ipa: "/tuː straɪk ə diːl/",
+                phon: "(túu stráik ã díi-õl)"
+            },
+            {
+                phrase: "Room for negotiation",
+                meaning: "Espaço / margem para negociação",
+                exHtml: "Is there any <span class=\"example-word\">room for negotiation</span> here?",
+                exPt: "Há algum espaço para negociação aqui?",
+                ipa: "/ruːm fər nɪˌɡoʊʃiˈeɪʃn/",
+                phon: "(rúum fór nĩ-gôu-shi-êi-shãn)"
+            },
+            {
+                phrase: "Back down",
+                isPhrasal: true,
+                meaning: "Recuar, ceder",
+                exHtml: "He refused to <span class=\"example-word\">back down</span> on his main point.",
+                exPt: "Ele se recusou a recuar em seu ponto principal.",
+                ipa: "/bæk daʊn/",
+                phon: "(bék dáun)"
+            },
+            {
+                phrase: "Come up with",
+                isPhrasal: true,
+                meaning: "Surgir com / criar (uma ideia ou proposta)",
+                exHtml: "We need to <span class=\"example-word\">come up with</span> a new proposal.",
+                exPt: "Precisamos surgir com uma nova proposta.",
+                ipa: "/kʌm ʌp wɪð/",
+                phon: "(câm âp uêdh)"
+            },
+            {
+                phrase: "Iron out",
+                isPhrasal: true,
+                meaning: "Resolver pequenos problemas / acertar detalhes",
+                exHtml: "Let's <span class=\"example-word\">iron out</span> the final details.",
+                exPt: "Vamos acertar os detalhes finais.",
+                ipa: "/ˈaɪərn aʊt/",
+                phon: "(ái-ãrn áut)"
+            },
+            {
+                phrase: "Weigh up",
+                isPhrasal: true,
+                meaning: "Ponderar, avaliar (prós e contras)",
+                exHtml: "You should <span class=\"example-word\">weigh up</span> the pros and cons.",
+                exPt: "Você deveria avaliar os prós e os contras.",
+                ipa: "/weɪ ʌp/",
+                phon: "(uêi âp)"
+            },
+            {
+                phrase: "It's a deal.",
+                meaning: "Negócio fechado.",
+                exHtml: "Okay, <span class=\"example-word\">it's a deal</span>!",
+                exPt: "Certo, negócio fechado!",
+                ipa: "/ɪts ə diːl/",
+                phon: "(êts ã díi-õl)"
+            }
+        ];
+
+        const miniDialogues = [
+            {
+                num: 1, title: "Persuadindo um Colega",
+                a: { sp: "Ana", html: "I really think we should adopt the new software. <span class=\"example-word\">Wouldn't you agree that</span> it would improve our efficiency?", pt: "Eu realmente acho que deveríamos adotar o novo software. Você não concordaria que isso melhoraria nossa eficiência?" },
+                b: { sp: "Ben", html: "I'm not sure. <span class=\"example-word\">Have you considered</span> the cost of training?", pt: "Não tenho certeza. Você já considerou o custo de treinamento?" }
+            },
+            {
+                num: 2, title: "Negociando uma Tarefa Doméstica",
+                a: { sp: "Maria", html: "I did the dishes last night. It's your turn.", pt: "Eu lavei a louça ontem à noite. É a sua vez." },
+                b: { sp: "Leo", html: "I'm really tired tonight. <span class=\"example-word\">What if I</span> do them twice tomorrow? <span class=\"example-word\">Can we meet halfway</span> on this?", pt: "Estou muito cansado hoje à noite. E se eu lavar duas vezes amanhã? Podemos chegar a um meio-termo nisso?" }
+            },
+            {
+                num: 3, title: "Discutindo um Projeto",
+                a: { sp: "Manager", html: "I'm concerned about the deadline.", pt: "Estou preocupado com o prazo." },
+                b: { sp: "Employee", html: "I <span class=\"example-word\">understand</span> your concerns. <span class=\"example-word\">I believe</span> we can finish on time if we prioritize these key tasks.", pt: "Eu entendo suas preocupações. Acredito que podemos terminar no prazo se priorizarmos estas tarefas-chave." }
+            },
+            {
+                num: 4, title: "Comprando um Carro Usado",
+                a: { sp: "Buyer", html: "Your price is a bit high. <span class=\"example-word\">Could you be more flexible?</span>", pt: "Seu preço está um pouco alto. Você poderia ser mais flexível?" },
+                b: { sp: "Seller", html: "I can lower it a little, but not much. This is almost my <span class=\"example-word\">bottom line</span>.", pt: "Posso baixar um pouco, mas não muito. Este já é quase o meu limite mínimo." }
+            },
+            {
+                num: 5, title: "Dando um Conselho de Saúde",
+                a: { sp: "Friend 1", html: "I'm always so tired but I never exercise.", pt: "Estou sempre tão cansado, mas nunca faço exercícios." },
+                b: { sp: "Friend 2", html: "You <span class=\"example-word\">should</span> really try to go for a walk every day. <span class=\"example-word\">It makes sense</span> that you'd feel more energetic.", pt: "Você realmente deveria tentar fazer uma caminhada todos os dias. Faz sentido que você se sentiria com mais energia." }
+            },
+            {
+                num: 6, title: "Reunião de Equipe",
+                a: { sp: "Team Lead", html: "We need new ideas. Let's try to <span class=\"example-word\">come up with</span> something innovative.", pt: "Precisamos de novas ideias. Vamos tentar criar algo inovador." },
+                b: { sp: "Member", html: "<span class=\"example-word\">May I suggest</span> we try a brainstorming session this afternoon?", pt: "Posso sugerir que façamos uma sessão de brainstorming hoje à tarde?" }
+            },
+            {
+                num: 7, title: "Planejando Férias",
+                a: { sp: "Partner 1", html: "I want to go to the beach.", pt: "Eu quero ir para a praia." },
+                b: { sp: "Partner 2", html: "And I want to go to the mountains. Let's <span class=\"example-word\">weigh up</span> the pros and cons of each. We need to find a compromise.", pt: "E eu quero ir para as montanhas. Vamos avaliar os prós e contras de cada um. Precisamos encontrar um meio-termo." }
+            },
+            {
+                num: 8, title: "Propondo um Acordo",
+                a: { sp: "Salesperson", html: "If you buy today, I am prepared to offer a 15% discount.", pt: "Se você comprar hoje, estou pronto para oferecer 15% de desconto." },
+                b: { sp: "Customer", html: "Okay, if you include free shipping, <span class=\"example-word\">it's a deal</span>.", pt: "Certo, se você incluir frete grátis, negócio fechado." }
+            },
+            {
+                num: 9, title: "Recusando uma Proposta",
+                a: { sp: "Client", html: "We want you to finish the project in one week.", pt: "Queremos que você termine o projeto em uma semana." },
+                b: { sp: "Freelancer", html: "I'm sorry, but with my current workload, <span class=\"example-word\">that's not acceptable</span>. I would need at least two weeks.", pt: "Sinto muito, mas com minha carga de trabalho atual, isso não é aceitável. Eu precisaria de pelo menos duas semanas." }
+            },
+            {
+                num: 10, title: "Finalizando um Contrato",
+                a: { sp: "Lawyer 1", html: "So, we agree on all the main points.", pt: "Então, concordamos com todos os pontos principais." },
+                b: { sp: "Lawyer 2", html: "Excellent. Now we just need to <span class=\"example-word\">iron out</span> a few minor details and <span class=\"example-word\">put it all in writing</span>.", pt: "Excelente. Agora só precisamos acertar alguns pequenos detalhes e colocar tudo por escrito." }
+            }
+        ];
+
+        const extraStoryLines = [
+            { cls: "sp-ana", sp: "Employee (Ana)", pitch: 1.08, html: "Hi, Mark. Do you have a minute? I'd like to <span class=\"example-word\">propose</span> a change to my work schedule." },
+            { cls: "sp-mark", sp: "Manager (Mark)", pitch: 0.92, html: "Of course, Ana. What's on your mind?" },
+            { cls: "sp-ana", sp: "Ana", pitch: 1.08, html: "Well, I've been thinking about productivity. I <span class=\"example-word\">believe</span> I could be more focused and efficient if I had more flexibility. I'd like to suggest working from home two days a week." },
+            { cls: "sp-mark", sp: "Mark", pitch: 0.92, html: "I <span class=\"example-word\">understand</span> your point, but the company policy requires everyone to be in the office." },
+            { cls: "sp-ana", sp: "Ana", pitch: 1.08, html: "I'm aware of the policy. However, <span class=\"example-word\">wouldn't you agree that</span> results are more important than physical presence? My performance has been consistently high. <span class=\"example-word\">The evidence suggests</span> my productivity would actually increase." },
+            { cls: "sp-mark", sp: "Mark", pitch: 0.92, html: "I appreciate your confidence, but I'm concerned about team collaboration." },
+            { cls: "sp-ana", sp: "Ana", pitch: 1.08, html: "That's a <span class=\"example-word\">reasonable</span> concern. <span class=\"example-word\">What if we</span> try a one-month trial period? If my productivity or team collaboration drops, we can go back to the old schedule. It seems like a win-win situation. We can test the benefits without any long-term commitment." },
+            { cls: "sp-mark", sp: "Mark", pitch: 0.92, html: "A trial period... that's an interesting idea. I'm willing to <span class=\"example-word\">consider</span> it. Let's <span class=\"example-word\">talk it over</span> again tomorrow after I review the possibilities." },
+            { cls: "sp-ana", sp: "Ana", pitch: 1.08, html: "Thank you, Mark. I'm confident it will work out for everyone." }
+        ];
+
+        const part1BlanksData = [
+            { num: 1, parts: ["If we offer a discount, they ", " to the deal."], hints: ["(might / agree)"], answers: [["might agree"]] },
+            { num: 2, parts: ["You ", " thoroughly before any important negotiation."], hints: ["(should / prepare)"], answers: [["should prepare"]] },
+            { num: 3, parts: ["If I ", " you, I ", " so easily."], hints: ["(be)", "(not / back down)"], answers: [["were", "was"], ["wouldn't back down", "would not back down"]] },
+            { num: 4, parts: ["We need to ", " a better counter-offer."], hints: ["(come up with)"], answers: [["come up with"]] },
+            { num: 5, parts: ["", " I propose an alternative schedule for the project? (formal)"], hints: ["(May / Can)"], answers: [["may"]] },
+            { num: 6, parts: ["If they ", " us halfway, we ", "."], hints: ["(not / meet)", "(have to / walk away)"], answers: [["don't meet", "do not meet"], ["will have to walk away", "'ll have to walk away", "might have to walk away", "may have to walk away", "have to walk away"]] },
+            { num: 7, parts: ["He ", " the details with his team before making a decision."], hints: ["(talk over)"], answers: [["should talk over", "needs to talk over", "talked over", "will talk over", "must talk over", "has to talk over", "can talk over", "talk over"]] },
+            { num: 8, parts: ["You ", " reveal all your strategies at once."], hints: ["(mustn't / don't have to)"], answers: [["don't have to", "do not have to", "mustn't", "must not", "shouldn't"]] },
+            { num: 9, parts: ["If we ", " more in marketing, our sales ", "."], hints: ["(invest)", "(could / increase)"], answers: [["invested", "invest"], ["could increase", "would increase", "might increase", "will increase"]] },
+            { num: 10, parts: ["Let's try to ", " these minor issues before the main discussion."], hints: ["(iron out)"], answers: [["iron out"]] }
+        ];
+
+        const part2DialoguesData = [
+            {
+                id: "ex_p2_1",
+                aText: "Our initial offer for the service is $500.",
+                prompt: "Sua resposta, fazendo uma contraoferta educada",
+                sample: "Thank you for the offer. Could you be more flexible? What if we meet halfway at $420?"
+            },
+            {
+                id: "ex_p2_2",
+                aText: "I'm not sure I can agree to those terms.",
+                prompt: "Sua resposta, sugerindo um compromisso",
+                sample: "I understand your concerns. I'm willing to compromise on the payment schedule if we keep the main scope."
+            },
+            {
+                id: "ex_p2_3",
+                aText: "We need a decision by tomorrow.",
+                prompt: "Sua resposta, pedindo mais tempo educadamente",
+                sample: "I appreciate the urgency, but could we have two more days to weigh up the pros and cons and talk it over with our team?"
+            },
+            {
+                id: "ex_p2_4",
+                aText: "This is our final price.",
+                prompt: "Sua resposta, tentando uma última negociação ou aceitando",
+                sample: "Okay, if you include free maintenance for six months, it's a deal! Let's put it in writing."
+            },
+            {
+                id: "ex_p2_5",
+                aText: "I think we should invest more in advertising.",
+                prompt: "Sua resposta, expressando uma possibilidade diferente",
+                sample: "From my perspective, that makes sense, though have you considered investing part of that budget in customer retention?"
+            }
+        ];
+
+        const part3TranslationsData = [
+            { id: "ex_p3_1", pt: "Eu realmente acredito que esta é a melhor solução para nossa empresa.", sample: "I truly believe that this is the best solution for our company." },
+            { id: "ex_p3_2", pt: "Você não concordaria que precisamos considerar os riscos?", sample: "Wouldn't you agree that we need to consider the risks?" },
+            { id: "ex_p3_3", pt: "Nós poderíamos explorar outras alternativas antes de decidir.", sample: "We could explore other alternatives before deciding." },
+            { id: "ex_p3_4", pt: "Faz sentido investir em treinamento para nossa equipe.", sample: "It makes sense to invest in training for our team." },
+            { id: "ex_p3_5", pt: "Eu gostaria de propor um cronograma diferente para o projeto.", sample: "I would like to propose a different schedule for the project." },
+            { id: "ex_p3_6", pt: "Certamente, os benefícios a longo prazo são claros.", sample: "Certainly, the long-term benefits are clear." },
+            { id: "ex_p3_7", pt: "Considere o impacto positivo que isso terá em nossos clientes.", sample: "Consider the positive impact this will have on our clients." },
+            { id: "ex_p3_8", pt: "Eu o aconselharia fortemente a aceitar esta oferta.", sample: "I would strongly advise you to accept this offer." },
+            { id: "ex_p3_9", pt: "Não seria mais razoável testar o produto primeiro?", sample: "Wouldn't it be more reasonable to test the product first?" },
+            { id: "ex_p3_10", pt: "Acreditamos que esta parceria trará vantagens mútuas.", sample: "We believe that this partnership will bring mutual benefits." }
+        ];
+
+        // =========================================================================
+        // 2. RENDERIZAÇÃO DAS TABELAS, MINI-DIÁLOGOS, TAREFA EXTRA E PRÁTICAS
+        // =========================================================================
+        function renderPhraseTable(dataList, tbodyId, rowClass, typeKey) {
+            const tbody = document.getElementById(tbodyId);
+            if (!tbody) return;
+            tbody.innerHTML = dataList.map((item, idx) => {
+                const searchData = `#${idx + 1} ${item.phrase} ${item.meaning} ${stripHtml(item.exHtml)} ${item.exPt}`.toLowerCase().replace(/"/g, '&quot;');
+                return `
+                <tr class="${rowClass}" data-search="${searchData}">
+                    <td>
+                        <div>
+                            <span class="num-badge">${idx + 1}</span>
+                            <span class="phrase-title">${item.phrase}</span>
+                            ${item.isPhrasal ? '<span class="pv-tag">Phrasal Verb</span>' : ''}
+                            <button class="audio-btn-inline" onclick="playTablePhrase('${typeKey}', ${idx})" title="Ouvir expressão '${escapeHtml(item.phrase)}'">🔊</button>
+                        </div>
+                        <span class="ipa-symbol">${item.ipa}</span>
+                        <span class="character-portuguese-phonetics">${item.phon}</span>
+                    </td>
+                    <td>
+                        <span class="phrase-meaning">💡 ${item.meaning}</span>
+                        <div style="margin-top:6px;">
+                            <span class="example-en">${item.exHtml}</span>
+                            <button class="audio-btn-inline" onclick="playTableExample('${typeKey}', ${idx})" title="Ouvir frase de exemplo #${idx + 1}">🔊</button>
+                        </div>
+                        <span class="example-pt">${item.exPt}</span>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        function renderMiniDialogues() {
+            const grid = document.getElementById('dialoguesGrid');
+            if (!grid) return;
+            grid.innerHTML = miniDialogues.map((d, idx) => {
+                const searchData = `#${d.num} ${d.title} ${d.a.sp} ${stripHtml(d.a.html)} ${d.a.pt} ${d.b.sp} ${stripHtml(d.b.html)} ${d.b.pt}`.toLowerCase().replace(/"/g, '&quot;');
+                return `
+                <article class="dialogue-card" id="dcard_${idx}" data-search="${searchData}">
+                    <div class="dialogue-card-header">
+                        <div class="dialogue-title-wrap">
+                            <span class="num-badge">${d.num}</span>
+                            <span class="dialogue-title">Diálogo ${d.num}: ${d.title}</span>
+                        </div>
+                        <button class="play-pair-btn" id="pairBtn_${idx}" onclick="playDialoguePair(${idx})" title="Ouvir este mini-diálogo em sequência">▶ Ouvir Diálogo</button>
+                    </div>
+                    <div class="dialogue-line">
+                        <div class="speaker-row">
+                            <span class="speaker">${d.a.sp}:</span>
+                            <button class="audio-btn-inline" onclick="playSingleMiniLine(${idx}, 'a')" title="Ouvir fala de ${d.a.sp}">🔊</button>
+                        </div>
+                        <span class="english-text">${d.a.html}</span>
+                        <span class="portuguese-translation">${d.a.pt}</span>
+                    </div>
+                    <div class="dialogue-line reply">
+                        <div class="speaker-row">
+                            <span class="speaker">${d.b.sp}:</span>
+                            <button class="audio-btn-inline" onclick="playSingleMiniLine(${idx}, 'b')" title="Ouvir resposta de ${d.b.sp}">🔊</button>
+                        </div>
+                        <span class="english-text">${d.b.html}</span>
+                        <span class="portuguese-translation">${d.b.pt}</span>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function renderExtraStory() {
+            const box = document.getElementById('storyDialogueContainer');
+            if (!box) return;
+            box.innerHTML = extraStoryLines.map((line, idx) => `
+                <div class="story-turn ${line.cls}">
+                    <div><strong>${line.sp}:</strong> ${line.html}</div>
+                    <button class="audio-btn-inline" onclick="playStorySingleLine(${idx})" title="Ouvir fala de ${line.sp}">🔊</button>
+                </div>`
+            ).join('');
+        }
+
+        function renderInteractivePractice() {
+            const blanksEl = document.getElementById('blanksContainer');
+            if (blanksEl) {
+                blanksEl.innerHTML = part1BlanksData.map(item => {
+                    let html = `<strong>${item.num}.</strong> `;
+                    item.parts.forEach((txt, pIdx) => {
+                        html += txt;
+                        if (pIdx < item.hints.length) {
+                            const inpId = `ex_p1_${item.num}_${pIdx}`;
+                            html += `<input type="text" id="${inpId}" class="blank-input persistent-input" data-q="${item.num}" data-b="${pIdx}" placeholder="digite aqui"> <span class="blank-hint">${item.hints[pIdx]}</span>`;
+                        }
+                    });
+                    return `<div class="blank-item">${html}</div>`;
+                }).join('');
+            }
+
+            const p2El = document.getElementById('part2Container');
+            if (p2El) {
+                p2El.innerHTML = part2DialoguesData.map((item, idx) => `
+                    <div class="practice-line-item">
+                        <div>
+                            <strong>${idx + 1}. A:</strong> ${escapeHtml(item.aText)}
+                            <button class="audio-btn-inline" onclick="playAudio(${JSON.stringify(item.aText).replace(/"/g, '&quot;')}, 0.95)" title="Ouvir fala de A">🔊</button>
+                        </div>
+                        <label for="${item.id}" style="display:block; font-size:0.84rem; color:#475569; margin-top:4px;"><strong>B (${item.prompt}):</strong></label>
+                        <input type="text" id="${item.id}" class="practice-text-input persistent-input" placeholder="Escreva sua resposta em inglês...">
+                        <div class="suggested-answer-box group-ans-p2">
+                            <strong>💡 Exemplo de resposta:</strong> ${escapeHtml(item.sample)}
+                            <button class="audio-btn-inline" onclick="playAudio(${JSON.stringify(item.sample).replace(/"/g, '&quot;')}, 1.05)" title="Ouvir exemplo">🔊</button>
+                        </div>
+                    </div>`
+                ).join('');
+            }
+
+            const p3El = document.getElementById('part3Container');
+            if (p3El) {
+                p3El.innerHTML = part3TranslationsData.map((item, idx) => `
+                    <div class="practice-line-item">
+                        <label for="${item.id}" style="display:block; font-weight:600; color:var(--navy);">${idx + 1}. ${escapeHtml(item.pt)}</label>
+                        <input type="text" id="${item.id}" class="practice-text-input persistent-input" placeholder="Traduza para o inglês mantendo o tom persuasivo...">
+                        <div class="suggested-answer-box group-ans-p3">
+                            <strong>💡 Sugestão:</strong> ${escapeHtml(item.sample)}
+                            <button class="audio-btn-inline" onclick="playAudio(${JSON.stringify(item.sample).replace(/"/g, '&quot;')}, 1)" title="Ouvir tradução sugerida">🔊</button>
+                        </div>
+                    </div>`
+                ).join('');
+            }
+        }
+
+        // =========================================================================
+        // 3. FILTROS, CORREÇÃO DAS ATIVIDADES PRÁTICAS E CONTADOR DE PALAVRAS
+        // =========================================================================
+        function filterPersuasion() {
+            const q = document.getElementById('persuasionSearch').value.toLowerCase();
+            document.querySelectorAll('.persuasion-row').forEach(row => {
+                row.style.display = row.getAttribute('data-search').includes(q) ? '' : 'none';
+            });
+            syncSvgSize();
+        }
+
+        function filterNegotiation() {
+            const q = document.getElementById('negotiationSearch').value.toLowerCase();
+            document.querySelectorAll('.negotiation-row').forEach(row => {
+                row.style.display = row.getAttribute('data-search').includes(q) ? '' : 'none';
+            });
+            syncSvgSize();
+        }
+
+        function filterDialogues() {
+            const q = document.getElementById('dialogueSearch').value.toLowerCase();
+            miniDialogues.forEach((_, idx) => {
+                const card = document.getElementById(`dcard_${idx}`);
+                if (card) card.style.display = card.getAttribute('data-search').includes(q) ? '' : 'none';
+            });
+            syncSvgSize();
+        }
+
+        function normalizeBlankAnswer(str) {
+            return String(str || '')
+                .toLowerCase()
+                .replace(/[’‘`]/g, "'")
+                .replace(/[.,!?]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function checkPart1Blanks() {
+            let total = 0;
+            let correct = 0;
+            part1BlanksData.forEach(item => {
+                item.answers.forEach((validList, bIdx) => {
+                    total++;
+                    const inp = document.getElementById(`ex_p1_${item.num}_${bIdx}`);
+                    if (!inp) return;
+                    const userVal = normalizeBlankAnswer(inp.value);
+                    const isOk = validList.some(ans => normalizeBlankAnswer(ans) === userVal);
+                    inp.classList.remove('ok', 'err');
+                    inp.classList.add(isOk ? 'ok' : 'err');
+                    if (isOk) correct++;
+                });
+            });
+
+            const fb = document.getElementById('part1ScoreFeedback');
+            fb.style.display = 'block';
+            if (correct === total) {
+                fb.textContent = `🏆 Perfeito! Você acertou todas as ${correct}/${total} lacunas da Parte 1!`;
+                fb.style.background = '#dcfce7';
+                fb.style.color = '#14532d';
+            } else {
+                fb.textContent = `📊 Você acertou ${correct} de ${total} lacunas. Revise os campos em vermelho ou clique em "Ver Gabarito Sugerido".`;
+                fb.style.background = '#fef3c7';
+                fb.style.color = '#78350f';
+            }
+            syncSvgSize();
+        }
+
+        function togglePart1Answers() {
+            document.getElementById('part1AnswersBox').classList.toggle('show');
+            syncSvgSize();
+        }
+
+        function resetPart1Blanks() {
+            part1BlanksData.forEach(item => {
+                item.answers.forEach((_, bIdx) => {
+                    const inp = document.getElementById(`ex_p1_${item.num}_${bIdx}`);
+                    if (inp) {
+                        inp.value = '';
+                        inp.classList.remove('ok', 'err');
+                        deleteValue(inp.id);
+                    }
+                });
+            });
+            const fb = document.getElementById('part1ScoreFeedback');
+            if (fb) fb.style.display = 'none';
+            syncSvgSize();
+        }
+
+        function toggleGroupAnswers(prefix) {
+            const boxes = document.querySelectorAll(`.group-ans-${prefix}`);
+            const shouldShow = boxes.length > 0 && !boxes[0].classList.contains('show');
+            boxes.forEach(b => b.classList.toggle('show', shouldShow));
+            syncSvgSize();
+        }
+
+        function updateWordCounter(ta) {
+            const min = parseInt(ta.getAttribute('data-word-min'), 10);
+            const max = parseInt(ta.getAttribute('data-word-max'), 10);
+            if (!min || !max) return;
+
+            const counterId = ta.id === 'ex_part4' ? 'wc_part4' : (ta.id === 'ex_part5' ? 'wc_part5' : null);
+            const counterEl = counterId ? document.getElementById(counterId) : null;
+            if (!counterEl) return;
+
+            const words = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+            counterEl.textContent = `${words} palavra${words === 1 ? '' : 's'} (meta: ${min}–${max})`;
+            counterEl.classList.toggle('in-range', words >= min && words <= max);
+        }
+
         // =========================================================================
         // 4. LAB DE NEGOCIAÇÃO (SIMULADOR WIN-WIN + MONTADOR DE ROTEIROS PARA PDF)
         // =========================================================================
@@ -2154,7 +2898,6 @@
         let lastActiveLabEditorId = 'dealOriginalEditor';
         let savedLabSelectionRange = null;
 
-        // --- BANCO DE CENÁRIOS DO SIMULADOR DE NEGOCIAÇÃO ---
         const simScenarios = {
             salary: {
                 id: 'salary',
@@ -2604,7 +3347,6 @@
                 pt: chosen.pt
             });
 
-            // Re-renderiza o histórico e destaca a opção escolhida
             renderSimState();
             const btns = document.querySelectorAll('#simOptionsWrap .sim-opt-btn');
             btns.forEach((b, i) => {
@@ -3676,9 +4418,6 @@
 
             if (mirror) {
                 mirror.textContent = textarea.value;
-                if (!wrapper) {
-                    mirror.style.display = '';
-                }
             }
             if (wrapper) {
                 if (text.length > 0) {
